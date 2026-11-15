@@ -79,6 +79,51 @@ def mat_textured(name, image, roughness=1.0, metallic=0.0):
     return m
 
 
+def torus(name, R, tube, loc=(0, 0, 0), rot=(0, 0, 0), material=None, seg_major=40, seg_minor=10):
+    """Torus no plano XY."""
+    verts, faces = [], []
+    for i in range(seg_major):
+        a = 2 * math.pi * i / seg_major
+        cx, cy = R * math.cos(a), R * math.sin(a)
+        for j in range(seg_minor):
+            b = 2 * math.pi * j / seg_minor
+            r_off = tube * math.cos(b)
+            z_off = tube * math.sin(b)
+            verts.append((cx + r_off * math.cos(a), cy + r_off * math.sin(a), z_off))
+    for i in range(seg_major):
+        for j in range(seg_minor):
+            a0 = i * seg_minor + j
+            a1 = i * seg_minor + (j + 1) % seg_minor
+            b0 = ((i + 1) % seg_major) * seg_minor + j
+            b1 = ((i + 1) % seg_major) * seg_minor + (j + 1) % seg_minor
+            faces.append((a0, a1, b1, b0))
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    for p in mesh.polygons:
+        p.use_smooth = True
+    obj = bpy.data.objects.new(name, mesh)
+    obj.location = loc
+    obj.rotation_euler = rot
+    if material:
+        obj.data.materials.append(material)
+    _link(obj)
+    return obj
+
+
+def mat_emissive_tex(name, image, strength=1.0):
+    """Material com emissão por textura (telas de vídeo)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes["Principled BSDF"]
+    tex = m.node_tree.nodes.new("ShaderNodeTexImage")
+    tex.image = image
+    tex.extension = "EXTEND"
+    m.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = strength
+    bsdf.inputs["Base Color"].default_value = (0.02, 0.02, 0.03, 1.0)
+    return m
+
+
 # ---------------------------------------------------------------- ruído
 def value_noise_2d(seed=0, cells=16, octaves=4, persistence=0.5, lacunarity=2.0, extent=100.0):
     """Retorna f(xs, ys) -> float 0..1, suave e determinística.
@@ -161,6 +206,14 @@ def compute_normals(obj):
     bpy.ops.object.shade_smooth()
 
 
+def shade_smooth_obj(obj):
+    """Sombreamento suave para um objeto já linkado (rochas, etc.)."""
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.shade_smooth()
+
+
 # ---------------------------------------------------------------- crateras
 class Craters:
     """Conjunto de crateras analíticas: bowl + borda elevada."""
@@ -202,6 +255,18 @@ def box(name, size, loc=(0, 0, 0), rot=(0, 0, 0), material=None, parent=None):
         (0, 2, 6, 4), (1, 5, 7, 3),          # x- / x+
     ]
     mesh.from_pydata(v, [], quads)
+    # UVs por face — ordem real das faces: [x-, x+, y-, y+, z-, z+]
+    uv = mesh.uv_layers.new(name="UVMap")
+    axes = [(1, 2), (1, 2), (0, 2), (0, 2), (0, 1), (0, 1)]
+    halfs = [(d / 2, h / 2), (d / 2, h / 2), (w / 2, h / 2), (w / 2, h / 2), (w / 2, d / 2), (w / 2, d / 2)]
+    for fi, poly in enumerate(mesh.polygons):
+        au, av = axes[fi]
+        hu, hv = halfs[fi]
+        for li, vi in enumerate(poly.vertices):
+            co = v[vi]
+            u = (co[au] + hu) / (2 * hu)
+            vt = (co[av] + hv) / (2 * hv)
+            uv.data[fi * 4 + li].uv = (u, vt)
     obj = bpy.data.objects.new(name, mesh)
     obj.location = loc
     obj.rotation_euler = rot
@@ -285,10 +350,14 @@ def join_objects(objs, name):
 
 
 def parent_to(root, objs):
+    """Parenta preservando a posição mundial (root em origem/identidade => local == world)."""
+    bpy.context.view_layer.update()
     for o in objs:
         mw = o.matrix_world.copy()
         o.parent = root
-        o.matrix_world = mw
+        o.matrix_parent_inverse = Matrix.Identity(4)
+        o.matrix_basis = mw
+    bpy.context.view_layer.update()
 
 
 def make_root(name, loc=(0, 0, 0)):

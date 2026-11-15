@@ -16,7 +16,7 @@ SEED = 42
 
 noise_big = C.value_noise_2d(seed=SEED, cells=7, octaves=4, persistence=0.5, extent=200)
 noise_mid = C.value_noise_2d(seed=SEED + 1, cells=16, octaves=4, extent=200)
-noise_fine = C.value_noise_2d(seed=SEED + 2, cells=48, octaves=3, extent=200)
+noise_fine = C.value_noise_2d(seed=SEED + 2, cells=48, octaves=5, extent=200)
 noise_dune = C.value_noise_2d(seed=SEED + 3, cells=4, octaves=2, extent=200)
 
 craters = C.Craters()
@@ -58,15 +58,15 @@ dzdx, dzdy = np.gradient(TZ, half * 2 / tex_size)
 slope = np.sqrt(dzdx * dzdx + dzdy * dzdy)
 
 rng = np.random.default_rng(7)
-speckle = rng.normal(0, 0.045, (tex_size, tex_size)).astype(np.float32)
-grain = np.asarray(C.value_noise_2d(seed=31, cells=80, octaves=3, extent=200)(TX, TY), dtype=np.float32)
+speckle = rng.normal(0, 0.040, (tex_size, tex_size)).astype(np.float32)
+grain = np.asarray(C.value_noise_2d(seed=31, cells=80, octaves=4, extent=200)(TX, TY), dtype=np.float32)
 patch = np.asarray(C.value_noise_2d(seed=33, cells=9, octaves=2, extent=200)(TX, TY), dtype=np.float32)
 
 zn = (TZ - TZ.min()) / (TZ.max() - TZ.min())
-v = 0.42 + zn * 0.10 + grain * 0.13 + patch * 0.10 - slope * 0.30 + speckle
-r_ch = np.clip(v * 1.75, 0.25, 0.95)
-g_ch = np.clip(v * 0.85 + patch * 0.03, 0.12, 0.55)
-b_ch = np.clip(v * 0.55, 0.08, 0.38)
+v = 0.28 + zn * 0.09 + grain * 0.07 + patch * 0.08 - slope * 0.25 + speckle * 0.6
+r_ch = np.clip(v * 1.55, 0.18, 0.72)
+g_ch = np.clip(v * 0.80 + patch * 0.03, 0.10, 0.42)
+b_ch = np.clip(v * 0.52, 0.06, 0.30)
 col = np.stack([r_ch, g_ch, b_ch, np.ones_like(r_ch)], axis=-1)
 
 img = C.make_texture_image("mars_regolith", tex_size, lambda px, py: col)
@@ -93,7 +93,7 @@ for i in range(240):
     x, y = math.cos(a) * rr, math.sin(a) * rr
     s = 0.12 + rng_r.random() ** 2.2 * 1.4
     m = rock_mat if rng_r.random() < 0.7 else rock_mat2
-    r = C.icosphere(f"rock{i}", s, loc=(x, y, 0), subdiv=1, distort=0.30, seed=i + 1, material=m)
+    r = C.icosphere(f"rock{i}", s, loc=(x, y, 0), subdiv=2 if s > 0.7 else 1, distort=0.26, seed=i + 1, material=m)
     r.rotation_euler = (rng_r.random() * 0.5, rng_r.random() * 0.5, rng_r.random() * 2 * math.pi)
     z = float(height(np.array([[x]], dtype=np.float32), np.array([[y]], dtype=np.float32))[0][0])
     r.location.z = z - s * 0.35
@@ -112,6 +112,7 @@ big2.location.z = z - 0.7
 rocks.append(big2)
 
 joined = C.join_objects(rocks, "MarsRocks")
+C.shade_smooth_obj(joined)
 root_r = C.make_root("MarsRocksRoot")
 joined.parent = root_r
 C.export_glb(root_r, "mars_rocks.glb")

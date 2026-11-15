@@ -1,0 +1,23 @@
+{
+  "id": "apollo11_lm",
+  "world": "moon",
+  "name": "Módulo Lunar Eagle — Estágio de Descida",
+  "year": "1969",
+  "type": "Módulo de pouso tripulado (estágio de descida)",
+  "location": "Mare Tranquillitatis (Base da Tranquilidade), Lua — 0,674° N, 23,473° E",
+  "purpose": "Transportar Neil Armstrong e Buzz Aldrin da órbita lunar até a superfície da Lua em 20 de julho de 1969, na primeira alunissagem tripulada da história.",
+  "operation": "O módulo Eagle operava em dois estágios. O estágio de descida, com seu motor regulável, reduziu a velocidade de queda e pousou suavemente com quatro pernas e pés de apoio. O estágio de subida, montado sobre ele, tinha motor próprio e cabia apenas dois astronautas em pé.",
+  "discoveries": "Armstrong assumiu o controle manual para desviar de rochas durante os últimos segundos, pousando com cerca de 25 segundos de combustível restante. Durante 21 horas e 36 minutos na superfície, a tripulação realizou uma caminhada lunar de 2 horas e 31 minutos, coletou 21,5 kg de amostras e instalou os primeiros instrumentos científicos permanentes.",
+  "end_of_mission": "Em 21 de julho de 1969, o estágio de subida decolou de volta à órbita lunar para reencontrar o módulo de comando Columbia, pilotado por Michael Collins. O estágio de descida ficou para trás por design: levá-lo de volta à órbita exigiria mais combustível do que a missão podia gastar.",
+  "current_state": "O estágio de descida permanece na Base da Tranquilidade até hoje, com as pernas, o sino do motor e o suporte de equipamentos (MESA) praticamente intactos. O estágio de subida, depois de descartado em órbita lunar, provavelmente caiu de volta na Lua em um local não identificado. Sem vento nem água, o equipamento não se degrada como na Terra: as pegadas da tripulação continuam ali.",
+  "curiosities": [
+    "Uma estimativa comum indica que cerca de 600 milhões de pessoas assistiram à caminhada lunar ao vivo pela televisão.",
+    "Armstrong voou manualmente os últimos segundos do pouso para evitar uma cratera cheia de rochas — o alarme de computador 1202 acendeu durante a descida, mas a tripulação seguiu em frente.",
+    "O call sign 'Eagle' só existiu porque a missão seria seguida de perto pelo público: os nomes informais das naves foram ideia dos astronautas."
+  ],
+  "sources": [
+    "https://www.nasa.gov/the-apollo-program/",
+    "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11.html"
+  ],
+  "narrative": "Desça com cuidado. Sente o peso da gravidade puxando cada passo. Fique diante das minhas pernas de metal e do meu motor silencioso — é aqui que eu fiquei, para sempre, quando a humanidade pisou em outro mundo pela primeira vez. Levei dois humanos até aqui e devolvi-os ao céu. De tudo que fiz, o que ficou foi a minha parte mais humilde: a que tocou o solo."
+}

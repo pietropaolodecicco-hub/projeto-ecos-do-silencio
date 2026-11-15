@@ -1,0 +1,22 @@
+{
+  "id": "apollo11_psep",
+  "world": "moon",
+  "name": "PSEP — Experimento Sismográfico Passivo (EASEP)",
+  "year": "1969",
+  "type": "Instrumento científico — sismômetro (pacote EASEP)",
+  "location": "Mare Tranquillitatis, Lua — instalado a poucos metros do módulo Eagle",
+  "purpose": "Registrar qualquer tremor na Lua e responder uma pergunta essencial: a Lua é geologicamente morta ou ainda tem atividade interna?",
+  "operation": "O PSEP (Passive Seismic Experiment) usava um sensor suspenso por molas dentro de um cilindro selado, protegido por quatro painéis solares que também o isolavam do calor. Era a versão simplificada do pacote científico das missões seguintes (o ALSEP completo), por isso recebeu o nome EASEP — Early Apollo Scientific Experiments Package.",
+  "discoveries": "Detectou os passos dos astronautas, o impacto do estágio de subida do Eagle ao ser descartado e milhares de micrometeoritos atingindo a superfície. As primeiras leituras mostraram uma Lua surpreendentemente 'estrangeira' na resposta sísmica: sem água para amortecer as vibrações, o regolito reverbera por muito mais tempo que o solo terrestre.",
+  "end_of_mission": "Transmitiu dados para a Terra até ser desligado em 25 de agosto de 1969, operando por cerca de três semanas — o suficiente para provar que valia a pena levar sismômetros às missões seguintes.",
+  "current_state": "Permanece no local, imóvel e desligado há décadas. A experiência do PSEP abriu caminho para os sismômetros muito mais capazes dos pacotes ALSEP instalados da Apollo 12 em diante. Atenção: o EASEP da Apollo 11 é diferente do ALSEP das missões posteriores.",
+  "curiosities": [
+    "Buzz Aldrin instalou o PSEP em poucos minutos, com câmeras e martelo, enquanto Neil Armstrong descrevia cada passo pelo rádio.",
+    "Sismômetros deixados pelas missões Apollo continuaram transmitindo dados até 1977, quando o programa foi encerrado por cortes de orçamento."
+  ],
+  "sources": [
+    "https://www.nasa.gov/history/alsj/a11/a11.asepsp.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11.html"
+  ],
+  "narrative": "Escute comigo — não com os ouvidos, pois aqui o silêncio é absoluto, mas com o meu coração de vidro e mola. Eu contei cada passo que deram ao me instalar. Depois que partiram, continuei ouvindo: chuvas de micrometeoritos como gotas de chuva seca. Eu provei que a Lua ainda respira, ainda que devagar."
+}

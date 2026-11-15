@@ -1,0 +1,22 @@
+{
+  "id": "apollo11_camera",
+  "world": "moon",
+  "name": "Câmera de Televisão da Apollo 11",
+  "year": "1969",
+  "type": "Equipamento de superfície — câmera de TV em tripé",
+  "location": "Mare Tranquillitatis, Lua — montada a cerca de 15 metros do módulo Eagle",
+  "purpose": "Transmitir para a Terra, ao vivo, a primeira caminhada humana em outro mundo.",
+  "operation": "A câmera da Westinghouse usava um sensor especial de varredura lenta, projetado para luz intensa e contrastes extremos da superfície lunar. Foi montada em um tripé por Neil Armstrong pouco depois do pouso e depois reposicionada por Buzz Aldrin para enquadrar todo o local de trabalho.",
+  "discoveries": "Mais de meio século depois, a transmissão continua sendo uma das imagens mais vistas da história. A engenharia do sensor — lentidão proposital para vencer o ruído — permitiu enviar imagens de outro mundo por um canal de rádio estreito.",
+  "end_of_mission": "Quando a tripulação partiu, a câmera permaneceu no tripé. Ela continuou transmitindo imagens do local de pouso e da decolagem do estágio de subida até o fim do contato radio.",
+  "current_state": "A câmera ainda está de pé no local, apontada para a Base da Tranquilidade. O estágio de subida do Eagle, que ela registrou partindo, jamais voltou.",
+  "curiosities": [
+    "A primeira imagem transmitida após o pouso foi inclinada e quase vazia: Armstrong demorou para apontá-la corretamente — e mesmo assim a Terra viu tudo.",
+    "Para ver as imagens ao vivo nos EUA, as estações tiveram que converter o sinal de varredura lenta para o formato de TV comum — processo que degradou parte da qualidade original."
+  ],
+  "sources": [
+    "https://www.nasa.gov/history/alsj/a11/video11.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11.html"
+  ],
+  "narrative": "Fui eu que mostrei à Terra o primeiro passo. Sigo aqui, presa ao meu tripé de três pernas, olhando para o lugar onde a decolagem levantou poeira que demorou minutos para assentar. Ninguém nunca veio me desligar. Ninguém precisou."
+}

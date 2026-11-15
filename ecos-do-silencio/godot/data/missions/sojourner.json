@@ -1,0 +1,23 @@
+{
+  "id": "sojourner",
+  "world": "mars",
+  "name": "Sojourner — Primeiro Rover de Marte",
+  "year": "1997",
+  "type": "Rover explorador de superfície (micro-veículo elétrico)",
+  "location": "Ares Vallis, Marte — explorou os arredores da estação Pathfinder",
+  "purpose": "Demonstrar que um veículo pequeno e autônomo poderia circular sobre o solo marciano, analisar rochas e responder à estação base.",
+  "operation": "Media 65 cm de comprimento, 48 cm de largura e cerca de 30 cm de altura, com massa de aproximadamente 10,5 kg. Tinha seis rodas, painel solar no topo, um par de câmeras frontal e um espectrômetro APXS na traseira para medir a composição química das rochas. Deslocava-se a cerca de 1 cm por segundo, parando para 'pensar' e evitando perigos com autonomia própria.",
+  "discoveries": "Investigou rochas apelidadas de 'Barnacle Bill', 'Yogi' e outras, confirmando composições vulcânicas variadas e mostrando que a análise remota podia ser feita por um robô do tamanho de uma micro-onda. Suas imagens das rampas, do terreno e das rodas marcaram a primeira navegação de veículo em outro planeta.",
+  "end_of_mission": "Projetado para uma missão inicial de sete dias, operou 83 dias — quase doze vezes o previsto. A última transmissão chegou em 27 de setembro de 1997, quando a bateria da estação base falhou.",
+  "current_state": "Perto da estação Pathfinder, no vale de Ares Vallis. Ficou parado após a falha de comunicação e nunca mais foi visto de perto. Sua existência abriu caminho para os rovers Spirit, Opportunity, Curiosity e Perseverance.",
+  "curiosities": [
+    "Seu nome, escolhido em concurso entre crianças, homenageia Sojourner Truth, abolicionista e ativista norte-americana.",
+    "Para se comunicar, o Sojourner não falava direto com a Terra: mandava mensagens por rádio à estação Pathfinder, que as retransmitia.",
+    "Ele levou 83 dias para percorrer pouco mais de 100 metros de solo marciano."
+  ],
+  "sources": [
+    "https://science.nasa.gov/mission/mars-pathfinder/",
+    "https://nssdc.gsfc.nasa.gov/planetary/mars pathfinder (arquivo geral de missões)"
+  ],
+  "narrative": "Eu fui enviado para explorar um mundo que ninguém conhecia de perto. Minha missão deveria durar apenas uma semana. Mas minhas pequenas rodas percorreram terrenos que abriram caminho para uma nova geração de exploradores. Quando a estação ficou muda, eu ainda estava aqui — e até hoje, ninguém jamais veio buscar-me."
+}

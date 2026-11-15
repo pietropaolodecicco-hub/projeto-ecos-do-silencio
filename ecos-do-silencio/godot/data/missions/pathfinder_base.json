@@ -1,0 +1,23 @@
+{
+  "id": "pathfinder_base",
+  "world": "mars",
+  "name": "Mars Pathfinder — Estação de Superfície",
+  "year": "1997",
+  "type": "Estação de pouso com pétalas, airbags e instrumentos",
+  "location": "Ares Vallis, Marte — 19,13° N, 33,25° O",
+  "purpose": "Provar, a baixo custo, uma nova forma de chegar a Marte: pousar inflando airbags, abrir pétalas e liberar um rover para explorar a superfície.",
+  "operation": "A espaçonave entrou na atmosfera protegida por escudo térmico, abriu um paraquedas e desceu presa a airbags gigantes que quicaram sobre o solo até parar. Os airbags desinflaram, três pétalas se abriram, rampas desceram e o Sojourner rolou para o chão marciano. O mastro da estação abrigava uma câmera estéreo para mapear o terreno e sensores meteorológicos.",
+  "discoveries": "Analisou rochas e poeira, mediu variações de temperatura e vento e fotografou um terreno com seixos arredondados — forte indicação de que a região já foi atravessada por grandes volumes de água corrente no passado distante.",
+  "end_of_mission": "O Sojourner fez sua última comunicação em 27 de setembro de 1997, após 83 dias de operação; a estação base manteve contato até o início de outubro daquele ano. A falha de energia encerrou a missão bem depois do prazo inicial de uma semana.",
+  "current_state": "Está parada onde pousou, com pétalas abertas, airbags desinflados ao redor e rampas voltadas para o solo. Amissão é considerada encerrada, mas seu desenho de pouso — airbags e pétalas — foi reutilizado pela missão Spirit e Opportunity em 2004.",
+  "curiosities": [
+    "O pouso de 4 de julho de 1997 gerou as imagens de airbags quicando que se tornaram icônicas da exploração marciana.",
+    "O local recebeu o nome de Estação Memorial Carl Sagan em homenagem ao astrônomo que morreu em dezembro de 1996, meses antes do pouso.",
+    "As primeiras fotos chegaram à Terra no mesmo dia do pouso, acelerando a euforia mundial."
+  ],
+  "sources": [
+    "https://science.nasa.gov/mission/mars-pathfinder/",
+    "https://nssdc.gsfc.nasa.gov/planetary/mars pathfinder (arquivo geral de missões)"
+  ],
+  "narrative": "Caí do céu dentro de uma gaiola de bolhas de ar, quicando sobre um vale antigo. Quando minhas pétalas abriram, o Sol de Marte esquentou minhas células pela primeira vez. Eu não era grande coisa para olhar — mas eu trouxe um rover em minha barriga e uma prova de que chegamos de um jeito novo."
+}

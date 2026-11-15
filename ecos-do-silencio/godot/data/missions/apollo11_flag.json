@@ -1,0 +1,22 @@
+{
+  "id": "apollo11_flag",
+  "world": "moon",
+  "name": "Bandeira da Apollo 11",
+  "year": "1969",
+  "type": "Símbolo da missão — haste e bandeira",
+  "location": "Mare Tranquillitatis, Lua — perto do módulo Eagle",
+  "purpose": "Marcar a presença humana no primeiro pouso lunar.",
+  "operation": "Como na Lua não há atmosfera, uma bandeira comum ficaria pendurada sem forma. A solução foi uma haste horizontal no topo do mastro, que mantém o tecido esticado horizontalmente — a 'onda' que se vê nas fotos é do amassado do tecido, guardado dentro do módulo durante a viagem.",
+  "discoveries": "A instalação causou tensão até o último segundo: a haste destravava com força, e Neil Armstrong e Buzz Aldrin conseguiram fixá-la a apenas metros do módulo, no final da caminhada extraveicular.",
+  "end_of_mission": "Permaneceu no local quando a tripulação partiu.",
+  "current_state": "Imagens do orbitador Lunar Reconnaissance Orbiter (2012) mostram que as bandeiras das missões Apollo 12, 14, 15, 16 e 17 provavelmente continuam de pé. A bandeira da Apollo 11 não aparece nas imagens com o mesmo padrão de sombra: a hipótese mais aceita é que ela foi derrubada pelo jato do motor quando o estágio de subida decolou. Nesta reconstituição educativa, ela é apresentada como estava logo após a instalação.",
+  "curiosities": [
+    "A bandeira foi comprada no setor de decoração do escritório da NASA em Houston por menos de 6 dólares.",
+    "Foi declarada propriedade dos Estados Unidos 'para sempre' — e por isso nunca se considerou trazê-la de volta."
+  ],
+  "sources": [
+    "https://www.nasa.gov/mission/lro/ (imagens do local de pouso)",
+    "https://www.nasa.gov/history/alsj/a11/a11.flag.html"
+  ],
+  "narrative": "Sem vento para me agitar, fiquei esticada e silenciosa, guardando a forma que meus instaladores me deram. Fui plantada às pressas, no fim de uma caminhada apressada — e me tornei uma das imagens mais reconhecíveis da exploração espacial."
+}

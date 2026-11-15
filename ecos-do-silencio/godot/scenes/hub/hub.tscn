@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ecos_hub"]
+
+[ext_resource type="Script" path="res://scripts/world/hub_world.gd" id="1"]
+
+[node name="Hub" type="Node3D"]
+script = ExtResource("1")

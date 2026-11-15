@@ -18,7 +18,7 @@ SEED = 11
 
 noise_big = C.value_noise_2d(seed=SEED, cells=8, octaves=4, persistence=0.45, extent=200)
 noise_mid = C.value_noise_2d(seed=SEED + 1, cells=14, octaves=4, extent=200)
-noise_fine = C.value_noise_2d(seed=SEED + 2, cells=40, octaves=3, extent=200)
+noise_fine = C.value_noise_2d(seed=SEED + 2, cells=40, octaves=5, extent=200)
 
 craters = C.Craters()
 # crateras do terreno: (x, y, raio)
@@ -69,13 +69,14 @@ dzdx, dzdy = np.gradient(TZ, half * 2 / tex_size)
 slope = np.sqrt(dzdx * dzdx + dzdy * dzdy)
 
 rng = np.random.default_rng(4)
-speckle = rng.normal(0, 0.045, (tex_size, tex_size)).astype(np.float32)
-grain = np.asarray(C.value_noise_2d(seed=77, cells=90, octaves=3, extent=200)(TX, TY), dtype=np.float32)
+speckle = rng.normal(0, 0.040, (tex_size, tex_size)).astype(np.float32)
+grain = np.asarray(C.value_noise_2d(seed=77, cells=90, octaves=4, extent=200)(TX, TY), dtype=np.float32)
+patch = np.asarray(C.value_noise_2d(seed=71, cells=10, octaves=3, extent=200)(TX, TY), dtype=np.float32)
 
 zn = (TZ - TZ.min()) / (TZ.max() - TZ.min())
-base = 0.26
-light = 0.30 + zn * 0.16 + grain * 0.10 - slope * 0.35 + speckle
-tone = np.clip(base + light * 0.55, 0.10, 0.52)
+base = 0.20
+light = 0.20 + zn * 0.11 + grain * 0.05 + patch * 0.06 - slope * 0.30 + speckle * 0.6
+tone = np.clip(base + light * 0.62, 0.08, 0.42)
 warm = 1.0 + grain * 0.05
 col = np.stack([tone * warm, tone * warm * 0.985, tone * warm * 0.95, np.ones_like(tone)], axis=-1)
 
@@ -102,7 +103,7 @@ for i in range(n_rocks):
     rr = 8.0 + rng_r.random() ** 0.7 * 132.0
     x, y = math.cos(a) * rr, math.sin(a) * rr
     s = 0.12 + rng_r.random() ** 2.2 * 1.5
-    r = C.icosphere(f"rock{i}", s, loc=(x, y, 0), subdiv=1, distort=0.30, seed=i + 1, material=rock_mat)
+    r = C.icosphere(f"rock{i}", s, loc=(x, y, 0), subdiv=2 if s > 0.7 else 1, distort=0.26, seed=i + 1, material=rock_mat)
     r.rotation_euler = (rng_r.random() * 0.5, rng_r.random() * 0.5, rng_r.random() * 2 * math.pi)
     # assenta no terreno
     z = float(height(np.array([[x]], dtype=np.float32), np.array([[y]], dtype=np.float32))[0][0])
@@ -114,13 +115,14 @@ for i in range(60):
     x = 42.0 + rng_r.normal(0, 14.0)
     y = 30.0 + rng_r.normal(0, 14.0)
     s = 0.15 + rng_r.random() ** 2.0 * 1.1
-    r = C.icosphere(f"rockc{i}", s, loc=(x, y, 0), subdiv=1, distort=0.32, seed=100 + i, material=rock_mat)
+    r = C.icosphere(f"rockc{i}", s, loc=(x, y, 0), subdiv=2 if s > 0.7 else 1, distort=0.28, seed=100 + i, material=rock_mat)
     r.rotation_euler = (rng_r.random() * 0.5, rng_r.random() * 0.5, rng_r.random() * 2 * math.pi)
     z = float(height(np.array([[x]], dtype=np.float32), np.array([[y]], dtype=np.float32))[0][0])
     r.location.z = z - s * 0.35
     rocks.append(r)
 
 joined = C.join_objects(rocks, "MoonRocks")
+C.shade_smooth_obj(joined)
 root_r = C.make_root("MoonRocksRoot")
 joined.parent = root_r
 C.export_glb(root_r, "moon_rocks.glb")

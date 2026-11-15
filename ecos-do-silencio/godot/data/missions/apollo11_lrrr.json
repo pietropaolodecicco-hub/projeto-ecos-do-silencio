@@ -1,0 +1,22 @@
+{
+  "id": "apollo11_lrrr",
+  "world": "moon",
+  "name": "Retrorrefletor Lunar a Laser (LRRR)",
+  "year": "1969",
+  "type": "Instrumento científico passivo — óptico",
+  "location": "Mare Tranquillitatis, Lua — a poucos metros do módulo Eagle",
+  "purpose": "Permitir que observatórios na Terra meçam a distância até a Lua com precisão de centímetros, disparando pulsos de laser no conjunto de espelhos.",
+  "operation": "O painel carrega cerca de 100 prismas de vidro (cubos de canto) que devolvem qualquer pulso de luz exatamente na direção de origem. Ele não precisa de energia, não tem eletrônica e não pode quebrar por uso: é só geometria e vidro. Não é um equipamento 'ligado' — funciona desde que exista alguém apontando um laser para ele.",
+  "discoveries": "As medições contínuas desde 1969 mostraram que a Lua se afasta da Terra cerca de 3,8 cm por ano e permitiram testar com altíssima precisão a teoria da relatividade geral. Os três retrorrefletores Apollo (11, 14 e 15) e os dois soviéticos Lunokhod continuam em uso científico.",
+  "end_of_mission": "Nunca foi desligado — porque nunca precisou ser ligado. É um instrumento passivo, ativo sempre que um observatório na Terra mira seus lasers nele.",
+  "current_state": "Intacto e funcional, embora a poeira acumulada em décadas tenha reduzido parcialmente a intensidade do retorno do laser em alguns experimentos. Continue sendo usado por observatórios até hoje.",
+  "curiosities": [
+    "Apontar um laser que retorna de 384 mil km exige detectores sensíveis: de cada 10^17 fótons enviados, às vezes apenas um volta.",
+    "A Apollo 15 carregou um retrorrefletor três vezes maior que este."
+  ],
+  "sources": [
+    "https://www.nasa.gov/history/alsj/a11/a11.lrrrdeploys.html",
+    "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_11.html"
+  ],
+  "narrative": "Sou o mais quieto dos instrumentos. Não canto, não brilho, não preciso de energia. Mas quando um laser parte da Terra, atravessa 384 mil quilômetros de vazio e encontra os meus cem olhos de vidro, eu devolvo cada feixe ao seu ponto de partida. Há meio século meço a distância até a casa de quem me deixou aqui — e descobri que ela se afasta de mim, dedinho a dedinho, todo ano."
+}
