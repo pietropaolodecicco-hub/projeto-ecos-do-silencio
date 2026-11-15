@@ -1,0 +1,23 @@
+{
+  "id": "lrv_apollo16",
+  "world": "moon",
+  "name": "LRV Apollo 16 — O Carro das Terras Altas",
+  "year": "1972",
+  "type": "Veículo lunar elétrico (Lunar Roving Vehicle, LRV-2)",
+  "location": "Planalto de Descartes, Lua — abandonado onde a última traverse terminou",
+  "purpose": "Explorar o terreno mais difícil de todas as missões: os terrões altos de Descartes, cheios de crateras, campos de blocos e encostas.",
+  "operation": "Mesma máquina do Apollo 15: cerca de 210 kg, quatro rodas motorizadas, manche em T e navegação por giroscópio. Em Descartes, o LRV-2 percorreu 26,6 km em três traverses, escalando colinas e cruzando campos de pedras gigantes.",
+  "discoveries": "O carro permitiu coletar 95,7 kg de amostras que provaram que os terrões de Descartes tinham origem por impacto, e não vulcânica — uma das grandes revisões da geologia lunar. O LRV também serviu de plataforma para o experimento de magnetômetro e para estudos de gravidade.",
+  "end_of_mission": "Em 24 de abril de 1972, Young estacionou o carro no planalto, com a câmera de TV preparada para transmitir a decolagem. Ele seguiu trabalhando sozinho, transmitindo imagens da subida e do solo para a Terra.",
+  "current_state": "O LRV-2 está parado nos terrões de Descartes desde então, confirmado pelas imagens da LRO. Suas rodas de malha e o para-lama amassado por Young (que o derrubou por acidente e o recolocou com fitas e mapas) contam a rotina de quem trabalhava ali.",
+  "curiosities": [
+    "Young acidentalmente derrubou o para-lama traseiro com uma pá — sem ele, a poeira voava no combustível da roupa; o problema foi resolvido com mapas lunares e fitas.",
+    "A subida em colina do LRV atingiu inclinações que os engenheiros consideravam limite: o carro nunca falhou.",
+    "Duke chegou a chamar o carro de 'meu meio de transporte da minha mansão lunar'."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a16/a16.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Sou o segundo carro da Lua. Escalonei colinas onde os pés humanos escorregariam, atravessei campos de pedras e ajudei a reescrever a história das montanhas desta Lua. Hoje estou de motor frio, na mesma posição do fim do último turno. Venha ver de perto o que o homem construiu para tocar o lugar mais estranho que já pisou."
+}

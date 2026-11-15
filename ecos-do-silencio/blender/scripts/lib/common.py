@@ -214,6 +214,22 @@ def shade_smooth_obj(obj):
     bpy.ops.object.shade_smooth()
 
 
+def orient_z(obj, direction):
+    """Aponta o +Z local do objeto para `direction` (Vector/tupla)."""
+    d = Vector(direction).normalized()
+    obj.rotation_euler = Vector((0, 0, 1)).rotation_difference(d).to_euler()
+    return obj
+
+
+def strut_between(name, p1, p2, r, material, verts=10):
+    """Cilindro (haste) entre dois pontos quaisquer."""
+    p1, p2 = Vector(p1), Vector(p2)
+    d = p2 - p1
+    o = cyl(name, r, r, d.length, verts=verts, loc=tuple((p1 + p2) / 2), material=material)
+    orient_z(o, d)
+    return o
+
+
 # ---------------------------------------------------------------- crateras
 class Craters:
     """Conjunto de crateras analíticas: bowl + borda elevada."""

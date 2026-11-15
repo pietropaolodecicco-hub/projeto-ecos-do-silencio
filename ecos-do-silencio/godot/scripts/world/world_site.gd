@@ -19,8 +19,10 @@ func _ready() -> void:
 	var world: String = site.get("world", "moon")
 	_build_environment(world)
 	_build_sun(world, site)
-	_spawn_model("moon_terrain" if world == "moon" else "mars_terrain", Vector3.ZERO, 0.0, true)
-	_spawn_model("moon_rocks" if world == "moon" else "mars_rocks", Vector3.ZERO, 0.0, true)
+	# terreno/rochas por variante de site (opcional: "terrain": "moon_b" | "mars_c" ...)
+	var tname: String = site.get("terrain", "moon" if world == "moon" else "mars")
+	_spawn_model(tname + "_terrain", Vector3.ZERO, 0.0, true)
+	_spawn_model(tname + "_rocks", Vector3.ZERO, 0.0, true)
 	_spawn_equipment(site)
 	_spawn_player(site, world)
 	Game.visit_site(site_id)
@@ -226,3 +228,5 @@ func _settle_equipment() -> void:
 			continue
 		var ground_y: float = hit["position"].y
 		inst.global_position.y += ground_y - aabb.position.y - 0.02
+		if OS.get_environment("ECOS_DEBUG_EQ") != "":
+			print("[ECOS_EQ] ", inst.name, " pos=", inst.global_position, " aabb=", _merged_aabb(inst))

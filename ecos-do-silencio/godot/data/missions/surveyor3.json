@@ -1,0 +1,23 @@
+{
+  "id": "surveyor3",
+  "world": "moon",
+  "name": "Surveyor 3 — A Sonda Visitada por Humanos",
+  "year": "1967",
+  "type": "Lander não tripulado de superfície (programa Surveyor)",
+  "location": "Oceanus Procellarum, Lua — 3,01° S, 23,35° O",
+  "purpose": "Demonstrar pouso suave controlado na Lua e investigar o solo antes das alunissagens tripuladas. A Surveyor 3 foi a segunda a ter sucesso, entre sete sondas do programa.",
+  "operation": "Pousou em 20 de abril de 1967 carregando uma câmera de televisão para estudar a superfície, um braço com pá para raspar e cavar o solo, e instrumentos de mecânica do regolito. Transmitiu cerca de 6.300 imagens à Terra.",
+  "discoveries": "Durante a descida, o radar refletiu no solo e fez o motor reativar após o primeiro contato: a sonda quicou duas vezes antes de estacionar — um acidente que virou lição de engenharia para as missões seguintes. A pá mediu a resistência do solo e cavou trincheiras, confirmando que o regolito suportava o peso de uma nave tripulada.",
+  "end_of_mission": "A última transmissão chegou em 4 de maio de 1967, após sobreviver à primeira noite lunar. A missão encerrou por limites de energia, não por dano.",
+  "current_state": "A sonda continua no Oceano das Tempestades. Em novembro de 1969, a tripulação da Apollo 12 removeu a câmera de TV e a pá coletora e as trouxe de volta à Terra para análise — por isso o mastro central da câmera está vazio hoje, com a base de fixação e parte do cabo ainda no lugar. A câmera está em exposição no National Air and Space Museum, em Washington. Analisaram também a possibilidade de microrganismos terrestres terem sobrevivido no equipamento, mas esse resultado é contestado até hoje.",
+  "curiosities": [
+    "É o único equipamento na Lua visitado por humanos, do qual peças foram trazidas de volta à Terra.",
+    "A sonda tinha três canhões de propulsão vernier — o mesmo sistema que a faria quicar duas vezes no pouso.",
+    "O pouso com dois quiques aconteceu a cerca de 3 metros do ponto inicial calculado."
+  ],
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1967-035A",
+    "https://history.nasa.gov/alsj/a12/a12.html"
+  ],
+  "narrative": "Toque o meu mastro vazio. Eu pousei com dois quiques acidentais, transmiti milhares de imagens de um mundo que ninguém pisara — e depois esperei. Dois anos e meio depois, dois homens desceram do céu, caminharam até mim e me desmontaram em parte. O que sobrou de mim conta a história mais gentil da corrida espacial: a de quem é encontrado em casa, por visitantes que vieram procurá-lo."
+}

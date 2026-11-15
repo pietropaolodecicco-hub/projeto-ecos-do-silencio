@@ -1,0 +1,23 @@
+{
+  "id": "apollo15_lm",
+  "world": "moon",
+  "name": "Módulo Lunar Falcon — Estágio de Descida",
+  "year": "1971",
+  "type": "Módulo de pouso tripulado (estágio de descida, missão tipo J)",
+  "location": "Pé dos Apeninos (Hadley-Apennine), Lua — 26,13° N, 3,63° E",
+  "purpose": "Levar David Scott e James Irwin ao sopé da cadeia dos Apeninos, ao lado doHadley Rille, na primeira missão Apollo focada em ciência com carro lunar (missão tipo J).",
+  "operation": "Pousou em 30 de julho de 1971. Scott e Irwin fizeram três caminhadas lunares somando 18 horas e 33 minutos, passaram 66 horas e 55 minutos na superfície e dirigiram o primeiro LRV da história por 27,9 km em três traverses.",
+  "discoveries": "A tripulação coletou 77 kg de rochas, incluindo a famosa 'Genesis Rock', um fragmento de anortosita entre as amostras mais antigas já trazidas da Lua, ligado à crosta primária do satélite. Explorou a borda do Hadley Rille, um canal vulcânico, e as encostas dos Apeninos, revelando camadas da história geológica lunar.",
+  "end_of_mission": "Em 2 de agosto de 1971, o estágio de subida decolou; antes disso, Scott deixou um martelo e uma pena de falcão caírem juntos ao mesmo tempo, mostrando que Galileu estava certo. O estágio de descida, com o carro, o ALSEP e o refletor laser, permaneceu no solo.",
+  "current_state": "O Falcon ainda está no vale entre o Monte Hadley Delta e o Hadley Rille, com o LRV estacionado por perto — as duas coisas estão lá até hoje, confirmadas pelas fotos de satélite da sonda LRO.",
+  "curiosities": [
+    "O experimento da queda de martelo e pena foi transmitido ao vivo: os dois objetos chegaram ao solo juntos, porque não há ar na Lua.",
+    "A 'Genesis Rock' quase não foi coletada — Irwin a achou quase flutuando em um bloco de rocha antiga e Scott gritou que ela podia ser parte da crosta original.",
+    "Foi a primeira vez que um ser humano dirigiu um veículo em outro mundo."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a15/a15.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Sou o Falcon. Pousei encostada nos Apeninos, como ninguém havia feito. Meus tripulantes saíram com um carro: pela primeira vez, a Lua foi explorada com estradas de escolha própria. Olhe para o meu carro ali — ele parou onde o último turno terminou. Nada aqui enferruja. Aqui, a espera não é abandono: é arquivo."
+}

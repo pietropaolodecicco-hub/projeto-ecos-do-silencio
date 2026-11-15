@@ -12,7 +12,9 @@ C.log("Gerando terreno marciano...")
 
 SIZE = 300.0
 RES = 220
-SEED = 42
+SEED = int(os.environ.get("ECOS_SEED", "42"))
+SUF = os.environ.get("ECOS_SUF", "")                # sufixo de saída p/ variantes
+STYLE = os.environ.get("ECOS_STYLE", "a")           # "b": planície lisa (Utopia) | "c": dunas
 
 noise_big = C.value_noise_2d(seed=SEED, cells=7, octaves=4, persistence=0.5, extent=200)
 noise_mid = C.value_noise_2d(seed=SEED + 1, cells=16, octaves=4, extent=200)
@@ -34,10 +36,12 @@ flat_r = 25.0
 def height(X, Y):
     d0 = np.sqrt(X * X + Y * Y)
     flat = np.clip(1.0 - d0 / flat_r, 0.0, 1.0)
-    dunes = 0.22 * np.sin(X * 0.18 + noise_dune(X, Y) * 5.0) * np.cos(Y * 0.13)
+    dune_amp = 1.8 if STYLE == "c" else (0.45 if STYLE == "b" else 1.0)
+    big_amp = 0.55 if STYLE == "b" else 1.0
+    dunes = (0.22 * dune_amp) * np.sin(X * 0.18 + noise_dune(X, Y) * 5.0) * np.cos(Y * 0.13)
     h = (
-        noise_big(X, Y) * 4.0
-        + noise_mid(X, Y) * 1.1
+        noise_big(X, Y) * 4.0 * big_amp
+        + noise_mid(X, Y) * (1.5 if STYLE == "c" else 1.1)
         + noise_fine(X, Y) * 0.22
         + dunes
         + craters.height_delta(X, Y)
@@ -63,7 +67,7 @@ grain = np.asarray(C.value_noise_2d(seed=31, cells=80, octaves=4, extent=200)(TX
 patch = np.asarray(C.value_noise_2d(seed=33, cells=9, octaves=2, extent=200)(TX, TY), dtype=np.float32)
 
 zn = (TZ - TZ.min()) / (TZ.max() - TZ.min())
-v = 0.28 + zn * 0.09 + grain * 0.07 + patch * 0.08 - slope * 0.25 + speckle * 0.6
+v = (0.30 if STYLE == "c" else 0.28) + zn * 0.09 + grain * 0.07 + patch * 0.08 - slope * 0.25 + speckle * 0.6
 r_ch = np.clip(v * 1.55, 0.18, 0.72)
 g_ch = np.clip(v * 0.80 + patch * 0.03, 0.10, 0.42)
 b_ch = np.clip(v * 0.52, 0.06, 0.30)
@@ -79,7 +83,7 @@ C.compute_normals(terrain)
 
 root_t = C.make_root("MarsTerrainRoot")
 terrain.parent = root_t
-C.export_glb(root_t, "mars_terrain.glb")
+C.export_glb(root_t, f"mars{SUF}_terrain.glb")
 
 # ------------------------------------------------ rochas marcianas
 C.log("Gerando rochas marcianas...")
@@ -115,6 +119,6 @@ joined = C.join_objects(rocks, "MarsRocks")
 C.shade_smooth_obj(joined)
 root_r = C.make_root("MarsRocksRoot")
 joined.parent = root_r
-C.export_glb(root_r, "mars_rocks.glb")
+C.export_glb(root_r, f"mars{SUF}_rocks.glb")
 
 C.log("TERRENO MARCIANO CONCLUÍDO")

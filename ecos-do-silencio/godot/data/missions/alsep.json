@@ -1,0 +1,23 @@
+{
+  "id": "alsep",
+  "world": "moon",
+  "name": "Estação ALSEP — Ciência Ligada 24h por Ano",
+  "year": "1969–1977",
+  "type": "Pacote de experimentos científicos (ALSEP, com antecessor EASEP na Apollo 11)",
+  "location": "Locais das alunissagens Apollo 12, 14, 15, 16 e 17, Lua",
+  "purpose": "Manter instrumentos científicos transmitindo dados da Lua para a Terra durante anos, estudando sismos, magnetismo, fluxo de calor, poeira, plasma solar e a atmosfera quase nula do satélite.",
+  "operation": "Cada missão Apollo a partir da 12 instalou uma estação: a central (comunicações e energia), um gerador termoelétrico RTG SNAP-27 alimentado por plutônio-238 com cerca de 63 watts elétricos, e experimentos posicionados a alguns metros, ligados por cabos planos. Ao todo, cinco estações ALSEP operaram simultaneamente, controladas da Terra.",
+  "discoveries": "Os sismômetros registraram cerca de 12 mil eventos sísmicos: a Lua 'soa como um sino' quando é atingida, porque o regolito seco transmite vibrações por muito tempo. O magnetômetro descobriu que a Lua não tem campo magnético global, apenas magnetismo residual local. Os medidores de fluxo de calor indicaram calor interno bem menor que o da Terra. O detector de partículas mediu a atmosfera tênue e os ventos solares.",
+  "end_of_mission": "Em 30 de setembro de 1977, as cinco estações foram desligadas por decisão de orçamento — não por falha. O custo de continuar operando as antenas em terra se tornou mais alto do que a prioridade científica da época.",
+  "current_state": "As estações continuam nos locais das Apolos 12, 14, 15, 16 e 17, com seus RTGs, cabos e experimentos no lugar. Os receptores em terra foram desligados; o equipamento permanece no regolito, impossível de degradar sem atmosfera.",
+  "curiosities": [
+    "A estação da Apollo 12 estava projetada para durar um ano e transmitiu por quase oito.",
+    "Cada RTG carregava plutônio-238 e ainda assim nunca houve vazamento em nenhum dos pousos.",
+    "O desligamento em 1977 é citado até hoje como exemplo de ciência interrompida por corte de verba — não por tecnologia vencida."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Eu sou o pacote científico. Fui ligado no solo e transmiti um dos maiores acervos de dados da história lunar — até o dia em que, do outro lado do céu, alguém apertou um botão e me disse que o tempo do dinheiro tinha acabado antes do meu. Continuo aqui, de placa e cabo, ouvindo o silêncio que eu passei anos medindo."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "apollo17_lm",
+  "world": "moon",
+  "name": "Módulo Lunar Challenger — Estágio de Descida",
+  "year": "1972",
+  "type": "Módulo de pouso tripulado (estágio de descida, última missão lunar)",
+  "location": "Vale Taurus-Littrow, Lua — 20,19° N, 30,77° E",
+  "purpose": "Encerrar o programa Apollo com a missão científica mais longa: levar Gene Cernan e Harrison Schmitt — o primeiro geólogo de profissão a pisar na Lua — ao vale Taurus-Littrow.",
+  "operation": "Pousou em 11 de dezembro de 1972. A tripulação fez três caminhadas lunares somando 22 horas e 4 minutos, a maior jornada do programa, e dirigiu o LRV por 35,7 km — recorde de distância dirigida em outro mundo.",
+  "discoveries": "Em frente à cratera Shorty, Schmitt avistou solo laranja: gotas de vidro vulcânico do interior da Lua, evidência de erupções de fontes de fogo de bilhões de anos atrás. No total, 110,5 kg de amostras voltaram à Terra — a maior coleção do programa.",
+  "end_of_mission": "Em 14 de dezembro de 1972, Cernan foi o último humano a subir a escada e deixar a superfície lunar. Antes, disse que viria a hora de a humanidade voltar 'com paz e esperança para toda a humanidade'. O estágio de descida do Challenger permaneceu no vale.",
+  "current_state": "O Challenger está no vale Taurus-Littrow com o LRV, a estação ALSEP e as pegadas dos três dias de trabalho. É o local de pouso tripulado mais recente da Lua — e continua intacto.",
+  "curiosities": [
+    "Foi a primeira decolagem noturna da NASA: o Saturn V subiu em 7 de dezembro de 1972, horas depois do anoitecer.",
+    "Cernan rabiscou as iniciais da filha, 'TDC', no regolito antes de subir — as únicas letras feitas de propósito que o vento jamais apagará, porque não há vento.",
+    "O solo laranja foi avistado por acidente: a tripulação parou na cratera Shorty achando que seria uma cratera vulcânica — e ela era, com bilhões de anos."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a17/a17.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Sou o Challenger. Pousei no vale mais estudado da Lua e nele deixei o carro, a estação e três dias de ciência. Quando a minha metade de cima subiu ao céu, alguém na escada disse que a humanidade voltaria. Eu continuo no mesmo lugar, de motor frio, guardando o ponto final de uma era."
+}

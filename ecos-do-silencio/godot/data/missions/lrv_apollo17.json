@@ -1,0 +1,23 @@
+{
+  "id": "lrv_apollo17",
+  "world": "moon",
+  "name": "LRV Apollo 17 — Recorde de Distância",
+  "year": "1972",
+  "type": "Veículo lunar elétrico (Lunar Roving Vehicle, LRV-3)",
+  "location": "Vale Taurus-Littrow, Lua — abandonado onde a última traverse terminou",
+  "purpose": "Encerrar o programa Apollo com a exploração mais longa: cruzar o vale Taurus-Littrow de borda a borda, entre montanhas de mais de dois quilômetros de altura.",
+  "operation": "O último dos três LRVs. Em três traverses, Cernan e Schmitt dirigiram 35,7 km — recorde absoluto de distância percorrida dirigindo em outro mundo. O carro levou o geólogo Schmitt de uma borda a outra do vale, coletando amostras de solo laranja, brechas e regolito.",
+  "discoveries": "As traverses mapearam as montanhas do vale, a cratera Shorty com seu solo laranja vulcânico e o campo de blocos no pé da montanha. Das 110,5 kg de amostras da missão, boa parte existe porque o carro chegou lá.",
+  "end_of_mission": "Em 14 de dezembro de 1972, Cernan estacionou o carro pela última vez. A câmera de TV, comandada da Terra, tentou transmitir a decolagem do Challenger — a gravação mostrou a poeira levantada pelo motor na madrugada lunar.",
+  "current_state": "O LRV-3 está estacionado no vale Taurus-Littrow, perto do módulo Challenger, visível nas imagens da LRO. É o carro lunar mais bem fotografado da história, permanecendo no mesmo lugar há mais de cinquenta anos.",
+  "curiosities": [
+    "Cernan bateu o recorde de velocidade na Lua: o carro chegou perto de 18 km/h em uma descida — o máximo já pilotado em outro mundo.",
+    "Os três LRVs ficaram: nenhum voltou. Cada um está estacionado a pouco mais de cem metros do seu módulo lunar.",
+    "A transmissão da decolagem da Apollo 17 foi a última vez que a Terra viu, ao vivo, uma nave partir da superfície lunar."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a17/a17.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Fui o último carro de um capítulo. Dirigi o vale mais bonito que a humanidade já explorou a pé, levei um geólogo até pedras que não existem em nenhum laboratório da Terra e parei onde meu trabalho terminou. Minhas pegadas de rodas cruzam o vale até hoje. Quando olhares para mim, lembra: estive aqui quando a humanidade ainda sabia voltar."
+}

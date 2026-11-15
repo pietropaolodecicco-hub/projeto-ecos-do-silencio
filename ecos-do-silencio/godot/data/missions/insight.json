@@ -1,0 +1,23 @@
+{
+  "id": "insight",
+  "world": "mars",
+  "name": "InSight — O Ouvido do Interior de Marte",
+  "year": "2018",
+  "type": "Lander de superfície (geofísica)",
+  "location": "Elysium Planitia (Homestead Hollow), Marte — 4,50° N, 135,62° E",
+  "purpose": "Primeira missão dedicada ao interior de Marte: medir tremores (marsquakes), o calor que sobe do manto e o balanço de rotação do planeta para revelar como um planeta rochoso se forma e se transforma.",
+  "operation": "Pousou em 26 de novembro de 2018 e não andou mais um passo: tudo é feito do mesmo lugar. O braço robótico implantou o sismômetro SEIS sobre o solo, coberto por um escudo de vento, e tentou implantar a sonda de calor HP3, que deveria cavar até 5 metros. Um refletor de rádio mede a rotação do planeta com precisão milimétrica.",
+  "discoveries": "Registrou mais de 1.300 marsquakes. O maior, de magnitude 4,7, chegou em 5 de maio de 2022 e fez o planeta vibrar por horas. Os tremores revelaram a espessura da crosta, um manto maior que o esperado e um núcleo líquido de raio em torno de 1.830 km. A sonda HP3 (a 'toupeira') não conseguiu penetrar: o solo era mais compacto que o previsto, e mais de 500 golpes de martelo não a levaram além da superfície.",
+  "end_of_mission": "Com os painéis cobertos por poeira, a energia foi caindo. A última transmissão chegou em 15 de dezembro de 2022; após duas respostas em vão, a missão foi declarada encerrada em 21 de dezembro de 2022. Durou quatro anos, contra um ano marciano projetado.",
+  "current_state": "O lander está em Homestead Hollow com o SEIS sob seu escudo, o HP3 abandonado na superfície e as pegadas do braço no solo. Sem energia, o interior de Marte voltou ao silêncio — os dados coletados seguem sendo publicados.",
+  "curiosities": [
+    "A 'toupeira' HP3 virou uma saga de engenharia: cada golpe do martelo era comandado um a um, e a NASA testou soluções com réplicas na Terra por meses.",
+    "O primeiro marsquake confirmado chegou em 6 de abril de 2019 — o Sol 128 da missão, quando a Terra finalmente ouviu um planeta treme.",
+    "Os marsquakes são mais fortes à noite e no inverno: menos vento e menos poeira significa o solo mais 'silencioso' para o sismômetro ouvir."
+  ],
+  "sources": [
+    "https://mars.nasa.gov/insight/",
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2018-042A"
+  ],
+  "narrative": "Sou o InSight. Não ando, não cavo fundo — eu escuto. Pousei em uma planície plana de propósito: menos ruído para ouvir o coração de Marte. Ouvi mais de mil tremores, um deles tão forte que o planeta cantou por horas. Quando a poeira me cobriu e a energia acabou, o que ficou foi o mais importante: agora sabemos do que o interior de Marte é feito."
+}

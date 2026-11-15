@@ -14,7 +14,10 @@ C.log("Gerando terreno lunar...")
 
 SIZE = 300.0      # metros
 RES = 220         # subdivisões
-SEED = 11
+SEED = int(os.environ.get("ECOS_SEED", "11"))
+SUF = os.environ.get("ECOS_SUF", "")                # sufixo de saída p/ variantes
+STYLE_B = os.environ.get("ECOS_STYLE", "a") == "b"  # "b": terras altas, relevo mais acidentado
+AMP = 1.35 if STYLE_B else 1.0
 
 noise_big = C.value_noise_2d(seed=SEED, cells=8, octaves=4, persistence=0.45, extent=200)
 noise_mid = C.value_noise_2d(seed=SEED + 1, cells=14, octaves=4, extent=200)
@@ -46,9 +49,9 @@ def height(X, Y):
     d0 = np.sqrt(X * X + Y * Y)
     flat = np.clip(1.0 - d0 / flat_r, 0.0, 1.0)
     h = (
-        noise_big(X, Y) * 3.2
-        + noise_mid(X, Y) * 0.8
-        + noise_fine(X, Y) * 0.18
+        noise_big(X, Y) * 3.2 * AMP
+        + noise_mid(X, Y) * 0.8 * AMP
+        + noise_fine(X, Y) * 0.18 * AMP
         + craters.height_delta(X, Y)
     )
     # montanhas distantes no horizonte (margens do mapa)
@@ -90,13 +93,13 @@ C.compute_normals(terrain)
 
 root_t = C.make_root("MoonTerrainRoot")
 terrain.parent = root_t
-C.export_glb(root_t, "moon_terrain.glb")
+C.export_glb(root_t, f"moon{SUF}_terrain.glb")
 
 # ------------------------------------------------ rochas lunares
 C.log("Gerando rochas...")
 rng_r = np.random.default_rng(SEED + 9)
 rock_mat = C.mat_simple("mat_lunar_rock", (0.20, 0.195, 0.185), metallic=0.0, roughness=1.0)
-n_rocks = 260
+n_rocks = 340 if STYLE_B else 260
 rocks = []
 for i in range(n_rocks):
     a = rng_r.random() * 2 * math.pi
@@ -125,6 +128,6 @@ joined = C.join_objects(rocks, "MoonRocks")
 C.shade_smooth_obj(joined)
 root_r = C.make_root("MoonRocksRoot")
 joined.parent = root_r
-C.export_glb(root_r, "moon_rocks.glb")
+C.export_glb(root_r, f"moon{SUF}_rocks.glb")
 
 C.log("TERRENO LUNAR CONCLUÍDO")

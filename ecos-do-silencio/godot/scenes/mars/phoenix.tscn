@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ecos_mars_phoenix"]
+
+[ext_resource type="Script" path="res://scripts/world/world_site.gd" id="1"]
+
+[node name="PhoenixSite" type="Node3D"]
+script = ExtResource("1")
+site_id = "phoenix"

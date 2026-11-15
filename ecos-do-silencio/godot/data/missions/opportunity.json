@@ -1,0 +1,23 @@
+{
+  "id": "opportunity",
+  "world": "mars",
+  "name": "Opportunity — O Maratonista de Marte",
+  "year": "2004",
+  "type": "Rover de exploração (Mars Exploration Rover B)",
+  "location": "Meridiani Planum, Marte — 1,95° S, 354,47° E",
+  "purpose": "Estudar o hematóita do Meridiani Planum: do espaço, os espectros indicavam um mineral que se forma em água — o local era o melhor alvo para procurar um passado molhado.",
+  "operation": "Pousou em 25 de janeiro de 2004 (a 130 milhões de quilômetros do Spirit, no mesmo mês) e, de sorte ou engenharia, parou dentro de uma pequena cratera com uma parede de rocha exposta ao lado do pouso. Rodou com seis rodas, painéis solares, câmeras panorâmicas e braço de instrumentos por 5.111 dias marcianos.",
+  "discoveries": "Na primeira cratera, encontrou 'blueberries' (esferas de hematóita) e o mineral jarosita — prova química de água ácida que já cobriu a região. Anos depois, nas bordas da cratera Endeavour, veios de gipsita mostraram água mais amena. Andou 45,16 km, o recorde de distância fora da Terra durante anos.",
+  "end_of_mission": "Em junho de 2018, uma tempestade global de poeira bloqueou o sol e os painéis. A última transmissão chegou em 10 de junho de 2018. Após mais de mil tentativas de contato, a NASA declarou a missão encerrada em 13 de fevereiro de 2019.",
+  "current_state": "O Opportunity está parado no Vale Perseverance, na encosta doeste da cratera Endeavour, onde os engenheiros o deixaram para o inverno — coberto de poeira, com as rodas em ângulo para aproveitar o sol. Suas 45,16 km de pegadas cruzam o Meridiani até hoje.",
+  "curiosities": [
+    "Pousou de airbags dentro da cratera Eagle — a primeira cratera que viu, depois de 90 dias, ainda era estudada 14 anos depois.",
+    "Em março de 2015, completou a distância de uma maratona (42,195 km) e recebeu um certificado de maratona espacial.",
+    "A tempestade que o encerrou foi tão global que encobriu o planeta inteiro por semanas — o sky escureceu ao meio-dia."
+  ],
+  "sources": [
+    "https://mars.nasa.gov/mer/",
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-032A"
+  ],
+  "narrative": "Sou o Opportunity, mas pode me chamar de Oppy. Nasci para 90 dias e rodei quatorze anos. Vi água no passado de Marte escrita em esferas de hematóita, atravessei dunas, crateras e um vale que ganhou meu nome. Quando o céu fechou em 2018, esperei a luz que não veio. Minhas pegadas de 45 quilômetros ainda apontam para o horizonte que eu nunca alcancei."
+}

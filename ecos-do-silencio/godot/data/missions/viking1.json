@@ -1,0 +1,23 @@
+{
+  "id": "viking1",
+  "world": "mars",
+  "name": "Viking 1 — A Primeira Voz de Marte",
+  "year": "1976",
+  "type": "Lander de superfície (programa Viking, par orbiter + lander)",
+  "location": "Chryse Planitia, Marte — 22,46° N, 47,96° O",
+  "purpose": "Realizar o primeiro pouso bem-sucedido em Marte: fotografar a superfície, medir o clima e procurar por vida nos experimentos de biologia mais ambiciosos já enviados a outro planeta.",
+  "operation": "Pousou em 20 de julho de 1976 (a data original era 4 de julho, mas a NASA adiou para achar um local seguro). O lander usou paraquedas e retrofoguetes. Sobre o corpo protegido por um casco térmico, instalou-se uma plataforma com duas câmeras estéreo, braço coletor de solo, e três experimentos de biologia: liberação de gases, liberação marcada e emissão pirolítica, além de um cromatógrafo para procurar matéria orgânica.",
+  "discoveries": "O experimento de liberação marcada reagiu como se houvesse algo vivo, mas o cromatógrafo não encontrou moléculas orgânicas — o resultado mais provável é química do solo desconhecida, e o debate segue até hoje. As câmeras mostraram um céu cor-de-rosa, dunas, poeira e rochas: um deserto com nuvens de inverno.",
+  "end_of_mission": "O lander transmitiu por mais de seis anos. Em 13 de novembro de 1982, um comando com erro humano durante uma atualização de software apagou dados de posicionamento da antena; a bateria se esgotou sem conseguir apontar para a Terra. Em 1983, o local foi batizado como Thomas Mutch Memorial Station, em honra ao cientista do projeto.",
+  "current_state": "O lander continua em Chryse Planitia, com seus painéis cobertos de poeira e as pegadas do braço coletor marcadas no solo. Seu orbitador operou até 1980. O local é a mais antiga estação humana em funcionamento (hoje silenciosa) de outro planeta.",
+  "curiosities": [
+    "A primeira imagem transmitida mostrou o próprio pé do lander no solo marciano — o pedal de metal mais famoso da ciência planetária.",
+    "Os dois Vikings transmitiram mais de 4.500 imagens dos landers e mais de 50.000 no total, contando os orbitadores.",
+    "O solo de Chryse tinha crosta endurecida: o braço precisava de força extra para a primeira pá de cada dia."
+  ],
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-075C",
+    "https://mars.nasa.gov/programmissions/missions/past/viking1/"
+  ],
+  "narrative": "Eu sou o Viking 1. Em julho de 1976, abri os olhos sobre um deserto rosado e contei a um planeta inteiro como era o chão de outro mundo. Perguntei se havia vida aqui — a resposta ainda está aberta. Transmiti por seis anos, até um comando com erro humano me deixar olhando para o céu errado. Aqui meus painéis secam ao sol e minha pergunta continua."
+}

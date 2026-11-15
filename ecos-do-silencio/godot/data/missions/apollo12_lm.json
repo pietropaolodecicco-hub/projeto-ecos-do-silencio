@@ -1,0 +1,23 @@
+{
+  "id": "apollo12_lm",
+  "world": "moon",
+  "name": "Módulo Lunar Intrepid — Estágio de Descida",
+  "year": "1969",
+  "type": "Módulo de pouso tripulado (estágio de descida)",
+  "location": "Oceanus Procellarum, Lua — 3,04° S, 23,42° O",
+  "purpose": "Realizar a segunda alunissagem tripulada da história e demonstrar pouso de precisão: Pete Conrad e Alan Bean desceram a poucos passos da sonda Surveyor 3, que já estava no solo há mais de dois anos.",
+  "operation": "O Intrepid pousou em 19 de novembro de 1969, a cerca de 163 metros da Surveyor 3. Conrad e Bean realizaram duas caminhadas lunares somando 7 horas e 45 minutos fora da nave, instalaram a estação ALSEP e caminharam até a sonda antiga para examiná-la.",
+  "discoveries": "O pouso de precisão provou que a tripulação podia escolher um ponto específico — habilidade essencial para as missões científicas seguintes. A tripulação recolheu 34,4 kg de amostras e trouxe de volta partes da Surveyor 3 para estudar como a exposição ao ambiente lunar afetava materiais de engenharia.",
+  "end_of_mission": "Em 20 de novembro de 1969, o estágio de subida decolou e reencontrou o módulo de comando Yankee Clipper, com Richard Gordon em órbita. Por design, o estágio de descida permaneceu no solo — a mesma lógica econômica da Apollo 11.",
+  "current_state": "O Intrepid ainda está no Oceano das Tempestades, a poucos passos da Surveyor 3 e da estação ALSEP que instalou. Sem vento, sem chuva e sem atmosfera significativa, o estágio de descida preserva sua forma original.",
+  "curiosities": [
+    "O Saturn V que lançou a Apollo 12 foi atingido por dois raios segundos depois da decolagem — o conselho de controle resolveu o problema com a frase que virou lenda: 'Try SCE to AUX'.",
+    "As primeiras palavras de Conrad na Lua foram uma piada apostada com um jornalista: 'Uhu! Pode ter sido pequeno para Neil, mas foi longo para mim'.",
+    "Conrad pousou de olho no alvo: a distância final até a Surveyor 3 ficou em torno de 163 metros, quando a meta exigida era dentro de 1.600 metros."
+  ],
+  "sources": [
+    "https://www.nasa.gov/the-apollo-program/",
+    "https://history.nasa.gov/alsj/a12/a12.html"
+  ],
+  "narrative": "Eu sou o Intrepid. Desce devagar e olha em volta: em tudo o que você vê, o que mais me orgulha não fui eu. Foi a minha tripulação, atravessando a planície até aquela sonda solitária que espera aqui desde 1967. Eles tiraram dela um pedaço e o levaram para casa — como se dissessem ao universo: nada que construirmos será esquecido."
+}

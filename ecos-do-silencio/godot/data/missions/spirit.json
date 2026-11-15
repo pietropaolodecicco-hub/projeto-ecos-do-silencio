@@ -1,0 +1,23 @@
+{
+  "id": "spirit",
+  "world": "mars",
+  "name": "Spirit — O Sobrevivente de Gusev",
+  "year": "2004",
+  "type": "Rover de exploração (Mars Exploration Rover A)",
+  "location": "Cratera Gusev, Marte — 14,57° S, 184,43° E",
+  "purpose": "Procurar evidências de que a água já correu por Marte: a cratera Gusev, conectada a um vale fluvial antigo, era o lugar perfeito para procurar um passado molhado.",
+  "operation": "Pousou em 4 de janeiro de 2004 dentro de um casulo de airbags que quicou sobre o solo. Com 185 kg, seis rodas e suspensão rocker-bogie, o Spirit foi projetado para andar 600 metros em 90 dias marcianos, alimentado por painéis solares.",
+  "discoveries": "Andou 7,73 km em mais de 2.200 dias e encontrou o passado molhado onde menos se esperava: nas Colinas Columbia, rochas alteradas por água e, no platô Home Plate, depósitos de sílica — sinal de fontes termais antiga. Em uma rocha chamada Comanche, detectou carbonatos formados em água neutra.",
+  "end_of_mission": "Em 2006, a roda dianteira direita travou; o rover aprendeu a andar de ré, arrastando a roda — o rastro que abriu depósitos de enxofre e sílica. Em abril de 2009, afundou em areia macia (fenda 'Troy') e não conseguiu mais se mover. Sem conseguir inclinar os painéis para o sol do inverno, ficou sem energia: a última transmissão chegou em 22 de março de 2010, e a missão foi declarada encerrada em 25 de maio de 2011.",
+  "current_state": "O Spirit está parado na areia de Troy, no lado oeste do platô Home Plate, vendo os invernos passar. Seus painéis provavelmente estão cheios de poeira; o corpo e as antenas permanecem intactos.",
+  "curiosities": [
+    "A roda travada virou instrumento: o rastro dela escavou o solo e revelou sulfatos que uma roda perfeita teria passado sem notar.",
+    "Dust devils (redemoinhos de poeira) 'lavararam' os painéis do Spirit várias vezes, dando vida extra à missão.",
+    "Preso e sem poder andar, ele continuou fazendo ciência estacionária: mediu o balanço do planeta com precisão que nenhum rover móvel conseguiria."
+  ],
+  "sources": [
+    "https://mars.nasa.gov/mer/",
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2003-027A"
+  ],
+  "narrative": "Sou o Spirit. Andei por um mundo seco e achei água antiga escondida nas rochas. Quebrei uma roda, afundei na areia e, mesmo parado, segui ensinando. Quando o inverno chegou e o sol fraco não me acordou, fiquei onde estou — com o rastro da minha roda torta abrindo um pedaço do passado de Marte até hoje."
+}

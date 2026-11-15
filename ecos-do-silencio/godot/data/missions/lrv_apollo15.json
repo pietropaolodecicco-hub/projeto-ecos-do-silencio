@@ -1,0 +1,23 @@
+{
+  "id": "lrv_apollo15",
+  "world": "moon",
+  "name": "LRV Apollo 15 — O Primeiro Carro de Outro Mundo",
+  "year": "1971",
+  "type": "Veículo lunar elétrico (Lunar Roving Vehicle, LRV-1)",
+  "location": "Hadley-Apennine, Lua — abandonado onde a última traverse terminou",
+  "purpose": "Multiplicar o alcance da exploração: sem ele, uma caminhada lunar cobria poucas centenas de metros; com ele, a tripulação cruzou quilômetros de terreno carregando ferramentas e amostras.",
+  "operation": "Desdobrado da caixa do estágio de descida do módulo lunar por um sistema de cordas e polias, o LRV pesa cerca de 210 kg na Lua e tem quatro rodas de malha de arame com chevrons de titânio, cada uma com motor elétrico próprio de 0,25 hp. O piloto dirige com um manche em T central e navega com giroscópio e odômetro. Nesta missão, percorreu 27,9 km em três traverses.",
+  "discoveries": "O LRV permitiu alcançar o Hadley Rille, a frente dos Apeninos e cristas de blocos distantes — zonas inatingíveis a pé. Foram coletadas 77 kg de amostras que nenhum pouso a pé conseguiria trazer, incluindo a 'Genesis Rock'.",
+  "end_of_mission": "Pouco antes da decolagem, Scott estacionou o carro a uns cem metros do módulo, com a câmera de TV apontada — para que a Terra visse a subida ao vivo. Depois, ficou.",
+  "current_state": "O LRV-1 está parado em Hadley-Apennine desde 2 de agosto de 1971. Sua posição é confirmada pelas imagens da sonda LRO. Baterias esgotadas, pneus de malha intactos, terra acumulada em partes: é o que o tempo faz (e não faz) num mundo sem atmosfera.",
+  "curiosities": [
+    "Cada rodagem tinha engrenagem dupla: um motor elétrico por roda, o que evita peças móveis expostas na poeira.",
+    "Os dois bancos, o assoalho e os para-lamas eram feitos de tecido e malha: peso era riqueza no projeto.",
+    "A câmera de TV do carro era comandada da Terra — o operador em Houston dirigia o olhar do planeta inteiro."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a15/a15.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Sou o primeiro carro dirigido em outro mundo. Minhas rodas de arame marcam o regolito em linhas que o tempo não leva. Minha bateria morreu no segundo dia de trabalho; minha missão acabou estacionada, de câmera apontada ao céu, para te contar o que a humanidade viu quando um pedaço dela subiu de volta pra casa."
+}

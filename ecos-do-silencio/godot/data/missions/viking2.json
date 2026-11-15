@@ -1,0 +1,23 @@
+{
+  "id": "viking2",
+  "world": "mars",
+  "name": "Viking 2 — O Inverno de Utopia",
+  "year": "1976",
+  "type": "Lander de superfície (programa Viking, par orbiter + lander)",
+  "location": "Utopia Planitia, Marte — 47,97° N, 134,29° E",
+  "purpose": "Estudar uma região diferente: Utopia Planitia, uma das planícies mais lisas do sistema solar, mais ao norte e mais fria que o local da Viking 1, para comparar clima, solo e a busca por vida.",
+  "operation": "Pousou em 3 de setembro de 1976 com o mesmo desenho da irmã: paraquedas, retrofoguetes, câmeras estéreo, braço coletor e os três experimentos de biologia. Registrou quatro estações completas de clima marciano em latitude alta.",
+  "discoveries": "No inverno de 1979, as câmeras fotografaram geada de água congelada cobrindo o solo — a primeira confirmação visual de água congelada no chão de Marte. O solo mostrou crostas e camadas de poeira; o sismômetro da Viking 2 (o da Viking 1 falhou na abertura) registrou um possível tremor em toda a missão, um único candidato.",
+  "end_of_mission": "Uma falha no carregador das baterias drenou a energia em 11 de abril de 1980, após quase quatro anos de transmissão. A NASA tentou contato por semanas antes de encerrar.",
+  "current_state": "O lander segue em Utopia Planitia, coberto de poeira, com a geada do inverno passando sobre ele ano após ano. O local é hoje referência histórica: décadas depois, planícies do norte viraram alvo de outros pousos — mas a Viking 2 foi a primeira a ver o inverno de Marte de perto.",
+  "curiosities": [
+    "As fotos da geada de 1979 mostram flocos brancos no solo: não é neve caindo, é gelo de água formado direto sobre o chão.",
+    "Utopia Planitia é tão lisa que os engenheiros a escolheram como laboratório de pouso — e ela continuou sendo alvo: a InSight pousou na região vizinha de Elysium décadas depois.",
+    "Durante um teste de deslocamento de solo, a pá do braço encontrou crosta mais dura que a da Viking 1 — a variação de solo entre regiões foi uma das primeiras descobertas."
+  ],
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1975-112C",
+    "https://mars.nasa.gov/programmissions/missions/past/viking2/"
+  ],
+  "narrative": "Sou a Viking 2. Escolheram para mim o lugar mais plano do mundo mais seco que conhecemos. Vi o inverno chegar com gelo branco no chão e soube, por você, que a água de Marte existe — só que dormindo. Minhas baterias se apagaram em 1980, mas o gelo que eu fotografei ainda brilha todo ano sobre mim."
+}

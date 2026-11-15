@@ -1,0 +1,23 @@
+{
+  "id": "apollo16_lm",
+  "world": "moon",
+  "name": "Módulo Lunar Orion — Estágio de Descida",
+  "year": "1972",
+  "type": "Módulo de pouso tripulado (estágio de descida)",
+  "location": "Planalto de Descartes (Descartes Highlands), Lua — 8,97° S, 15,50° E",
+  "purpose": "Pousar nos terrões altos da Lua — única missão Apollo a explorar as terras altas — para verificar a teoria de que aquelas colinas eram vulcânicas.",
+  "operation": "Pousou em 21 de abril de 1972. John Young e Charles Duke fizeram três caminhadas lunares e dirigiram o LRV por 26,6 km entre colinas, crateras e blocos de pedra, somando 20 horas e 14 minutos fora do módulo.",
+  "discoveries": "As amostras derrubaram a teoria da origem vulcânica: os terrões de Descartes se formaram por impactos, com brechas e rochas fundidas espalhadas pelo impacto gigante que criou a Bacia Imbrium. Ao todo, 95,7 kg de rochas voltaram para a Terra, reescrevendo a geologia lunar.",
+  "end_of_mission": "Em 24 de abril de 1972, o estágio de subida decolou; depois de acoplar ao módulo de comando Casper, ele passou por uma falha grave — um acionamento travado fez a nave subir cair em rotação, controlada com o sistema de reserva. O estágio de descida ficou no solo.",
+  "current_state": "O Orion permanece no planalto de Descartes, com o LRV e a estação ALSEP por perto. O local é um dos mais bem documentados da Lua: crateras, campos de blocos e o carro parado onde o trabalho terminou.",
+  "curiosities": [
+    "Duke deixou no solo uma fotografia laminada da família — está lá até hoje, com a frase assinada no verso.",
+    "A saudação de Young com os dois pés no ar, o 'jumping salute' com a bandeira dos EUA, virou uma das fotos mais icônicas do programa Apollo.",
+    "A descida quase falha: uma variação no sistema de propulsão principal atrasou o pouso em seis horas e mudou o local de pouso."
+  ],
+  "sources": [
+    "https://history.nasa.gov/alsj/a16/a16.html",
+    "https://www.nasa.gov/the-apollo-program/"
+  ],
+  "narrative": "Eu sou o Orion. Pousei onde nenhuma outra Apollo pôs pé: nas terras altas, sobre terrões antigos. Meus dois tripulantes voltaram com a tese trocada — as colinas aqui não nasceram de vulcões, nasceram de um mundo levando pancada. Passe um pouco de tempo com o meu carro. Ele te leva aonde os pés não chegariam a tempo."
+}

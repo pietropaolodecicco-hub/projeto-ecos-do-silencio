@@ -1,0 +1,23 @@
+{
+  "id": "phoenix",
+  "world": "mars",
+  "name": "Phoenix — A Água Sob o Gelo",
+  "year": "2008",
+  "type": "Lander de superfície (programa Scout)",
+  "location": "Vastitas Borealis, Marte — 68,22° N, 125,75° O",
+  "purpose": "Estudar o gelo de água da região polar norte e descobrir se aquele solo congelado já teve condições habitáveis — Phoenix não procurava vida, procurava o berço onde ela poderia existir.",
+  "operation": "Pousou em 25 de maio de 2008 usando paraquedas e retrofoguetes — o primeiro pouso com propulsores em Marte desde as Vikings. Sobre a plataforma, dois grandes painéis solares, um braço robótico com pá de 2,35 metros, os fornos do experimento TEGA e um microscópio, além de um lidar para medir nuvens e poeira.",
+  "discoveries": "Ao raspar o solo, o braço revelou gelo de água branco logo abaixo da superfície: nas fotos feitas dias depois, o gelo sublimou e desapareceu — prova direta de água congelada no solo. Os fornos TEGA detectaram carbonato de cálcio e o sensor de química encontrou percloratos. O lidar observou neve caindo de nuvens — neve de gelo de água, a primeira observada caindo em Marte.",
+  "end_of_mission": "A energia caiu com o sol do ártico marciano: a última transmissão chegou em 2 de novembro de 2008, cerca de dois meses além dos 90 dias projetados. O inverno polar cobriu o lander de gelo de CO2, e contatos de 2010 com a sonda MRO confirmaram que ele não voltou.",
+  "current_state": "O Phoenix está coberto de gelo seco todo inverno polar. Os painéis provavelmente se quebraram com o peso do gelo — fotografias da MRO em 2010 mostram escurecimento que sugere dano. O solo escavado, com suas trincheiras, continua marcando o local.",
+  "curiosities": [
+    "A prova do gelo foi visual e irreversível: blocos brancos que sumiram em dias são gelo que sublimou — água congelada que vira gás sem passar por líquido.",
+    "O lander foi construído com peças do programa Mars Polar Lander (1999), que se perdeu na descida — Phoenix vingou o nome do projeto.",
+    "A neve fotografada pelo lidar caía de nuvens a cerca de 4 km de altura, mas evaporava antes de tocar o solo."
+  ],
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2007-034A",
+    "https://science.nasa.gov/mission/phoenix/"
+  ],
+  "narrative": "Sou o Phoenix. Raspei o chão de um mundo congelado e, embaixo de uns centímetros de poeira, vi branco brilhando: água que dorme sob o gelo. Vi neve cair de nuvens e evaporar antes de tocar o solo. Quando o inverno me acolheu no gelo, eu já havia respondido a pergunta que me trouxe até aqui: este solo já pode ter sido habitável."
+}
