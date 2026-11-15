@@ -80,13 +80,15 @@ func _btn(label: String, cb: Callable) -> Button:
 	b.custom_minimum_size = Vector2(360, 46)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.add_theme_font_size_override("font_size", 17)
-	b.pressed.connect(cb)
+	b.pressed.connect(func():
+		Game.ui_click()
+		cb.call())
 	return b
 
 
 func _open_sources() -> void:
 	var d := AcceptDialog.new()
 	d.title = "Fontes Científicas"
-	d.dialog_text = "Dados baseados em fontes oficiais da NASA:\n\n• nssdc.gsfc.nasa.gov (catálogo de missões)\n• nasa.gov/the-apollo-program\n• science.nasa.gov/mission/surveyor-3\n• science.nasa.gov/mission/mars-pathfinder\n• science.nasa.gov/mission/viking\n• science.nasa.gov/mission/mer-spirit e mer-opportunity\n• science.nasa.gov/mission/mars-phoenix\n• jpl.nasa.gov (InSight)\n• nasa.gov (Ingenuity)\n\nArquivo completo: docs/scientific_sources.md"
+	d.dialog_text = "Dados baseados em fontes oficiais da NASA:\n\n• nssdc.gsfc.nasa.gov (catálogo mestre de missões)\n• history.nasa.gov/alsj (Apollo Lunar Surface Journal)\n• nasa.gov/the-apollo-program\n• mars.nasa.gov/mer (Spirit e Opportunity)\n• mars.nasa.gov/insight\n• mars.nasa.gov/mars2020/mission/helicopter (Ingenuity)\n• jpl.nasa.gov (Viking e Pathfinder)\n\nArquivo completo: docs/scientific_sources.md"
 	add_child(d)
 	d.popup_centered(Vector2i(560, 420))

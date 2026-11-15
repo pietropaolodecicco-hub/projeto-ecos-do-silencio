@@ -13,13 +13,16 @@ var journal := {}       # mission_id -> true (descoberto)
 var visited := {}       # site_id -> true (visitado)
 var current_world := "hub"
 var current_site := ""
+var audio: EcosAudioBank
 
 var _fade: ColorRect
 var _fade_title: Label
 var _busy := false
+var _ui_player: AudioStreamPlayer
 
 
 func _ready() -> void:
+	audio = EcosAudioBank.new()
 	_load_state()
 	_build_overlay()
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -52,6 +55,24 @@ func _boot_to_scene(path: String, shot_path: String = "") -> void:
 
 
 # ---------------------------------------------------------- estado
+func ui_click() -> void:
+	_play_ui(audio.ui_click, -12.0)
+
+
+func ui_open() -> void:
+	_play_ui(audio.ui_open, -10.0)
+
+
+func _play_ui(stream: AudioStreamWAV, db: float) -> void:
+	if _ui_player == null:
+		_ui_player = AudioStreamPlayer.new()
+		_ui_player.bus = "Master"
+		add_child(_ui_player)
+	_ui_player.stream = stream
+	_ui_player.volume_db = db
+	_ui_player.play()
+
+
 func discover(mission_id: String) -> void:
 	if mission_id != "" and not journal.has(mission_id):
 		journal[mission_id] = true

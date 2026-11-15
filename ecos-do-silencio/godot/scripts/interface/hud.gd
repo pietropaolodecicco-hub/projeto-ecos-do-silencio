@@ -195,6 +195,7 @@ func _on_interact(id: String) -> void:
 		push_warning("Missão sem dados: " + id)
 		return
 	Game.discover(id)
+	Game.ui_open()
 	_open_dossier(id)
 
 
@@ -306,6 +307,7 @@ func _build_map() -> void:
 			b.custom_minimum_size = Vector2(280, 84)
 			var sid: String = site.id
 			b.pressed.connect(func():
+				Game.ui_click()
 				close_all()
 				Game.goto_site(sid))
 			grid.add_child(b)

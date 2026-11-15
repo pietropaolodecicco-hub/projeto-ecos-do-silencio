@@ -64,6 +64,13 @@ func _ready() -> void:
 	player.rotation.y = 0.0
 	player.set_gravity(9.8)
 
+	# zumbido interno do módulo
+	var hum := AudioStreamPlayer.new()
+	hum.stream = Game.audio.suit_hum
+	hum.volume_db = -24.0
+	add_child(hum)
+	hum.play()
+
 
 func _make_interactable(nm: String, pos: Vector3, mission: String, prompt: String) -> void:
 	var area := Area3D.new()

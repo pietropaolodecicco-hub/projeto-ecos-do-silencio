@@ -9,6 +9,7 @@ const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 
 var _equipment: Array[Node3D] = []
 var _equipment_bodies: Array[RID] = []
+var _sun: DirectionalLight3D
 
 
 func _ready() -> void:
@@ -19,6 +20,9 @@ func _ready() -> void:
 	var world: String = site.get("world", "moon")
 	_build_environment(world)
 	_build_sun(world, site)
+	if world == "moon":
+		add_child(_make_earth())
+	_ambient_audio(world)
 	# terreno/rochas por variante de site (opcional: "terrain": "moon_b" | "mars_c" ...)
 	var tname: String = site.get("terrain", "moon" if world == "moon" else "mars")
 	_spawn_model(tname + "_terrain", Vector3.ZERO, 0.0, true)
@@ -105,6 +109,89 @@ func _make_stars() -> MeshInstance3D:
 	return mi
 
 
+## Terra no céu lunar — esfera iluminada pelo Sol da própria cena (fase emergente).
+func _make_earth() -> MeshInstance3D:
+	var img := Image.create_empty(256, 128, false, Image.FORMAT_RGB8)
+	img.fill(Color(0.09, 0.24, 0.52))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	# continentes (elipses irregulares)
+	for i in 16:
+		var cx := rng.randf_range(24.0, 232.0)
+		var cy := rng.randf_range(26.0, 102.0)
+		var rw := rng.randf_range(7.0, 20.0)
+		var rh := rng.randf_range(5.0, 14.0)
+		var col := Color(rng.randf_range(0.24, 0.38), rng.randf_range(0.36, 0.5), rng.randf_range(0.18, 0.26))
+		_fill_ellipse(img, cx, cy, rw, rh, col)
+	# calotas polares
+	_fill_ellipse(img, 128, 4, 130, 8, Color(0.9, 0.93, 0.95))
+	_fill_ellipse(img, 128, 124, 130, 8, Color(0.9, 0.93, 0.95))
+	# nuvens
+	for i in 10:
+		var cx := rng.randf_range(16.0, 240.0)
+		var cy := rng.randf_range(14.0, 114.0)
+		_fill_ellipse(img, cx, cy, rng.randf_range(9.0, 22.0), rng.randf_range(3.0, 6.0), Color(0.88, 0.9, 0.92))
+	var tex := ImageTexture.create_from_image(img)
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = tex
+	mat.roughness = 1.0
+	var sphere := SphereMesh.new()
+	sphere.radius = 7.0
+	sphere.height = 14.0
+	sphere.radial_segments = 32
+	sphere.rings = 16
+	sphere.material = mat
+	var mi := MeshInstance3D.new()
+	mi.mesh = sphere
+	# fase fisicamente coerente: Terra longe do Sol no céu (gibosa ~93%)
+	var az := 0.0
+	var el := deg_to_rad(38.0)
+	if _sun != null:
+		# Derivar azimute do basis solar: -global_basis.z aponta para o Sol no céu
+		var sd := -_sun.global_basis.z
+		# atan2(x, -z) dá o angulo do projeção no plano XZ a partir do eixo -Z
+		var raw_az := atan2(sd.x, -sd.z)
+		# Offset +150° coloca a Terra no lado oposto do Sol (gibbous ~93%)
+		az := raw_az + deg_to_rad(150.0)
+		if az < 0: az += 2 * PI
+	dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
+	else:
+		# Fallback: Terra overhead (zênite)
+		dir := Vector3(sin(el), cos(el), 0.0)
+	mi.position = dir * 280.0
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+static func _fill_ellipse(img: Image, cx: float, cy: float, rw: float, rh: float, col: Color) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var y0 := maxi(0, int(cy - rh))
+	var y1 := mini(h - 1, int(cy + rh))
+	for y in range(y0, y1 + 1):
+		var dy := (y - cy) / maxf(rh, 0.001)
+		var half := rw * sqrt(maxf(1.0 - dy * dy, 0.0))
+		if half <= 0.5:
+			continue
+		var x0 := maxi(0, int(cx - half))
+		var x1 := mini(w - 1, int(cx + half))
+		for x in range(x0, x1 + 1):
+			img.set_pixel(x, y, col)
+
+
+func _ambient_audio(world: String) -> void:
+	var p := AudioStreamPlayer.new()
+	p.bus = "Master"
+	if world == "mars":
+		p.stream = Game.audio.wind_mars
+		p.volume_db = -13.0
+	else:
+		p.stream = Game.audio.suit_hum
+		p.volume_db = -26.0
+	add_child(p)
+	p.play()
+
+
 func _build_sun(world: String, site: Dictionary) -> void:
 	var sun := DirectionalLight3D.new()
 	if world == "moon":
@@ -122,6 +209,7 @@ func _build_sun(world: String, site: Dictionary) -> void:
 	sun.rotation_degrees = Vector3(deg[0], deg[1], 0)
 	sun.light_angular_distance = 0.4
 	add_child(sun)
+	_sun = sun
 
 
 # ---------------------------------------------------------------- modelos

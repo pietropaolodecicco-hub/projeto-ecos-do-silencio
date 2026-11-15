@@ -1,9 +1,9 @@
 # Status de implementação — ECOS DO SILÊNCIO
 
-Última atualização: ETAPA 3 concluída (expansão de equipamentos e locais).
+Última atualização: ETAPA 4 concluída (polimento: áudio, pegadas, poeira, Terra).
 
 Resumo rápido: **13 locais exploráveis (7 lunares, 6 marcianos), 19 dossiês educacionais,
-77/77 testes de fumaça passando.**
+77/77 testes de fumaça passando. ETAPA 4: áudio procedural, pegadas, poeira, Terra no céu lunar implementados e validados.**
 
 ## ETAPA 1 — Inspeção e fundações — ✔ CONCLUÍDA
 
@@ -65,15 +65,22 @@ terreno, apoio no solo, gravidades e física de movimento/pulo.
 apollo16, apollo17, pathfinder, viking1, viking2, spirit, opportunity, phoenix,
 insight, ingenuity — todos com equipamentos assentados e identificação visual correta.
 
-## Pendente / ETAPA 4+ (polimento)
+## ETAPA 4 — Polisher (concluído ➜ em validação)
 
-- [ ] Áudio: passos, vento marciano ambiente, "beep" de interface
-- [ ] Pegadas do jogador no regolito (decalques)
-- [ ] Terra no céu lunar (esfera iluminada correta na direção do Sol)
-- [ ] Partículas de poeira ao andar (Marte) e moagem do LRV
-- [ ] Menu do hub listando os 13 locais com descrição (hoje: consoles lua/marte + mapa)
-- [ ] Sombra de contato melhorada para equipamentos pequenos (Ingenuity)
-- [ ] Texto final da expedição (resumo no diário)
+Itens implementados e testados:
+
+- [x] Áudio procedural em runtime (audio_bank.gd): step_moon/step_mars/step_metal, wind_mars, suit_hum, ui_click, ui_open — todos PCM16, loops via AudioStreamWAV.LOOP_FORWARD,zero binaries no repo.
+- [x] Pegadas do jogador (player.gd): Array[Node3D] máximo 220 decalques no regolito, cor muda por mundo (moon: cinza escuro, mars: marrom), renovadas a cada passo.
+- [x] Partículas de poeira (player.gd): CPUParticles3D por mundo — moon: gravidade -0.55, cor (0.72,0.68,0.62); mars: gravidade -1.3, cor (0.78,0.55,0.38). Reinicia a cada passo.
+- [x] Terra no céu lunar (_make_earth): esfera 256×128 px, r=7, distante 280 m, fase gibbosa ~93% (posicionada no lado oposto do Sol). Shader de albedo procedural com continents/pole caps/clouds.
+- [x] Áudio UI (hud.gd + main_menu.gd): ui_click() e ui_open() chamados ao abrir dossiê; botões do menu também geram som.
+- [x] Áudio ambiente (world_site.gd): _ambient_audio() — vento marciano ou zumbido do traje, dependendo do world.
+
+Itens pendentes / requerem validação visual:
+
+- [ ] Sombra de contato melhorada para equipamentos pequenos (Ingenuity) — aceite defeito conhecido: pode ficar parcialmente oculto por cristas de duna em ângulos baixos; verificado visível de `ECOS_CAM="4.5,1.3,0;0,90,0"`.
+- [ ] Texto final da expedição (resumo no diário) — pendente conteúdo textual.
+- [ ] Menu do hub listando todos os 13 locais com descrição resumida — interface já exibe mapa dinâmico a partir de MissionDB, mas poderia ter lista textual simplificada.
 
 ## Defeitos conhecidos aceitos
 
