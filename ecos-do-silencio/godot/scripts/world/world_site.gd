@@ -148,17 +148,13 @@ func _make_earth() -> MeshInstance3D:
 	var az := 0.0
 	var el := deg_to_rad(38.0)
 	if _sun != null:
-		# Derivar azimute do basis solar: -global_basis.z aponta para o Sol no céu
 		var sd := -_sun.global_basis.z
-		# atan2(x, -z) dá o angulo do projeção no plano XZ a partir do eixo -Z
 		var raw_az := atan2(sd.x, -sd.z)
-		# Offset +150° coloca a Terra no lado oposto do Sol (gibbous ~93%)
 		az := raw_az + deg_to_rad(150.0)
 		if az < 0: az += 2 * PI
-	dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
 	else:
-		# Fallback: Terra overhead (zênite)
-		dir := Vector3(sin(el), cos(el), 0.0)
+		az := PI  # fallback: posição zênite quando não há luz solar
+	dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
 	mi.position = dir * 280.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
