@@ -151,9 +151,8 @@ func _make_earth() -> MeshInstance3D:
 		var sd := -_sun.global_basis.z
 		var raw_az := atan2(sd.x, -sd.z)
 		az := raw_az + deg_to_rad(150.0)
-		if az < 0: az += 2 * PI
 	else:
-		az := PI  # fallback: posição zênite quando não há luz solar
+		az = 0.0
 	dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
 	mi.position = dir * 280.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
