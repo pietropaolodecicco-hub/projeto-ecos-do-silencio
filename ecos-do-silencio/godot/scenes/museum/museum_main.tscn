@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://ecos_museum_main"]
+
+[ext_resource type="Script" path="res://scenes/museum/museum_controller.gd" id="1"]
+
+[node name="Museum" type="Control"]
+	script = ExtResource("1")
+	anchor_left_enabled = true
+	anchor_right_enabled = true
+	anchor_top_enabled = true
+	anchor_bottom_enabled = true
+
+	visible = true

@@ -5,11 +5,21 @@ extends Node3D
 @export var site_id := "apollo11"
 
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
+const ROVER_SCRIPT := preload("res://scripts/vehicle/space_rover.gd")
+const WORLD_HALF := 150.0   # metade do terreno (300 x 300 m)
+const PLAY_LIMIT := 147.0   # parede invisível: um pouco antes da borda do terreno
 
 
 var _equipment: Array[Node3D] = []
 var _equipment_bodies: Array[RID] = []
 var _sun: DirectionalLight3D
+var _player: CharacterBody3D
+var _spawn_pos := Vector3.ZERO
+var _rover: CharacterBody3D
+
+
+func get_rover() -> CharacterBody3D:
+	return _rover
 
 
 func _ready() -> void:
@@ -18,6 +28,7 @@ func _ready() -> void:
 		push_error("Site não encontrado: " + site_id)
 		return
 	var world: String = site.get("world", "moon")
+	Game.visit_site(site_id)
 	_build_environment(world)
 	_build_sun(world, site)
 	if world == "moon":
@@ -29,7 +40,8 @@ func _ready() -> void:
 	_spawn_model(tname + "_rocks", Vector3.ZERO, 0.0, true)
 	_spawn_equipment(site)
 	_spawn_player(site, world)
-	Game.visit_site(site_id)
+	_spawn_rover(site, world)
+	_build_boundary(world)
 	_settle_equipment()
 
 
@@ -102,6 +114,7 @@ func _make_stars() -> MeshInstance3D:
 	sphere.radial_segments = 24
 	sphere.rings = 12
 	var mi := MeshInstance3D.new()
+	mi.name = "Earth"
 	mi.mesh = sphere
 	mi.material_override = mat
 	mi.position.y = 40
@@ -143,6 +156,7 @@ func _make_earth() -> MeshInstance3D:
 	sphere.rings = 16
 	sphere.material = mat
 	var mi := MeshInstance3D.new()
+	mi.name = "Earth"
 	mi.mesh = sphere
 	# fase fisicamente coerente: Terra longe do Sol no céu (gibosa ~93%)
 	var az := 0.0
@@ -150,11 +164,11 @@ func _make_earth() -> MeshInstance3D:
 	if _sun != null:
 		var sd := -_sun.global_basis.z
 		var raw_az := atan2(sd.x, -sd.z)
-		az := raw_az + deg_to_rad(150.0)
+		az = raw_az + deg_to_rad(150.0)
 	else:
 		az = 0.0
-	dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
-	mi.position = dir * 280.0
+	var earth_dir := Vector3(cos(el) * sin(az), sin(el), -cos(el) * cos(az))
+	mi.position = earth_dir * 280.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return mi
 
@@ -248,11 +262,16 @@ func _spawn_equipment(site: Dictionary) -> void:
 		var inst := _spawn_model(e["model"], posv, float(e.get("rot_deg", 0.0)), false)
 		if inst == null:
 			continue
+		inst.name = "Eq_" + str(e["model"])
+		inst.set_meta("model", str(e["model"]))
+		inst.set_meta("mission", str(e.get("mission", "")))
 		_equipment.append(inst)
 		var sink: float = e.get("sink", 0.0)
 		inst.position.y -= sink
-		# colisão física aproximada (box do AABB)
+		# colisão física aproximada (box do AABB) — centro convertido para coordenadas LOCAIS do modelo
 		var aabb := _merged_aabb(inst)
+		var local_center: Vector3 = inst.to_local(aabb.get_center())
+		var local_bottom_y: float = aabb.position.y - inst.global_position.y
 		if aabb.size.length() > 0.0:
 			var body := StaticBody3D.new()
 			body.collision_layer = 1
@@ -261,8 +280,7 @@ func _spawn_equipment(site: Dictionary) -> void:
 			box.size = aabb.size * Vector3(1.0, 1.0, 1.0) * 0.92
 			shape.shape = box
 			body.add_child(shape)
-			body.position = aabb.get_center()
-			body.position.y = maxf(body.position.y, aabb.position.y + aabb.size.y * 0.46)
+			body.position = Vector3(local_center.x, maxf(local_center.y, local_bottom_y + aabb.size.y * 0.46), local_center.z)
 			inst.add_child(body)
 			_equipment_bodies.append(body.get_rid())
 		# área interativa
@@ -275,7 +293,7 @@ func _spawn_equipment(site: Dictionary) -> void:
 			abox.size = (aabb.size * 1.25).max(Vector3(1.6, 1.6, 1.6))
 			ashape.shape = abox
 			area.add_child(ashape)
-			area.position = aabb.get_center()
+			area.position = local_center
 			area.add_to_group("interactable")
 			area.set_meta("mission", e["mission"])
 			if e.has("prompt"):
@@ -290,6 +308,95 @@ func _spawn_player(site: Dictionary, world: String) -> void:
 	player.position = Vector3(sp[0], sp[1] + 1.2, sp[2])
 	player.rotation.y = deg_to_rad(float(site.get("spawn_yaw", 0.0)))
 	player.set_gravity(1.62 if world == "moon" else 3.71)
+	_player = player
+	_spawn_pos = player.position
+
+
+func _spawn_rover(site: Dictionary, world: String) -> void:
+	_rover = ROVER_SCRIPT.new()
+	_rover.name = "SpaceRover"
+	add_child(_rover)
+	var sp: Array = site.get("spawn", [0.0, 1.5, 20.0])
+	_rover.position = Vector3(sp[0] + 4.4, sp[1] + 0.35, sp[2] - 2.0)
+	_rover.rotation.y = deg_to_rad(-28.0)
+	_rover.set_world_gravity(1.62 if world == "moon" else 3.71)
+
+
+func _physics_process(_delta: float) -> void:
+	# segurança: se por algum motivo cair fora do terreno, volta ao ponto de partida
+	if _player != null and is_instance_valid(_player) and _player.global_position.y < -12.0:
+		_player.global_position = _spawn_pos
+		_player.velocity = Vector3.ZERO
+
+
+## Borda do mapa: apenas paredes invisíveis um pouco antes do fim do terreno (sem bolas/colinas).
+func _build_boundary(_world: String) -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for side in 4:
+		var body := StaticBody3D.new()
+		body.name = "BoundaryWall"
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		if side < 2:
+			box.size = Vector3(2.0, 80.0, WORLD_HALF * 2.0)
+			body.position = Vector3((-PLAY_LIMIT if side == 0 else PLAY_LIMIT), 20.0, 0.0)
+		else:
+			box.size = Vector3(WORLD_HALF * 2.0, 80.0, 2.0)
+			body.position = Vector3(0.0, 20.0, (-PLAY_LIMIT if side == 2 else PLAY_LIMIT))
+		cs.shape = box
+		body.add_child(cs)
+		add_child(body)
+
+
+## Dados para o mapa local: itens, jogador, limites e símbolos.
+func get_map_data() -> Dictionary:
+	var items: Array = []
+	for inst in _equipment:
+		if not is_instance_valid(inst):
+			continue
+		var mission: String = str(inst.get_meta("mission", ""))
+		var m: Dictionary = MissionDB.mission(mission) if mission != "" else {}
+		items.append({
+			"pos": Vector2(inst.global_position.x, inst.global_position.z),
+			"model": str(inst.get_meta("model", "")),
+			"kind": symbol_kind(str(inst.get_meta("model", ""))),
+			"mission": mission,
+			"name": str(m.get("name", inst.name)),
+			"explored": Game.is_explored(site_id, mission),
+		})
+	var ppos := Vector2.ZERO
+	var pyaw := 0.0
+	if _player != null and is_instance_valid(_player):
+		ppos = Vector2(_player.global_position.x, _player.global_position.z)
+		pyaw = _player.rotation.y
+	return {
+		"items": items,
+		"player": ppos,
+		"yaw": pyaw,
+		"world_half": WORLD_HALF,
+		"play_limit": PLAY_LIMIT,
+	}
+
+
+static func symbol_kind(model: String) -> String:
+	if model.ends_with("_lm") or model in ["viking_lander", "pathfinder_base", "phoenix", "insight"]:
+		return "nave"
+	if model in ["apollo_lrv", "mer_rover", "sojourner"]:
+		return "rover"
+	if model == "apollo11_flag":
+		return "bandeira"
+	if model == "apollo11_camera":
+		return "camera"
+	if model in ["apollo11_psep", "alsep_station"]:
+		return "instrumento"
+	if model == "apollo11_lrrr":
+		return "refletor"
+	if model == "ingenuity":
+		return "helicoptero"
+	return "equipamento"
 
 
 ## Assenta cada equipamento sobre o terreno real (raycast), evitando afundar/flutuar.

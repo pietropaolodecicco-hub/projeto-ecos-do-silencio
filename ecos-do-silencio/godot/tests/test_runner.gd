@@ -37,6 +37,16 @@ func _run_all() -> void:
 				ids_ok = false
 				print("    missão faltando: ", e["mission"])
 	_check(ids_ok, "MissionDB: todas as missões referenciadas existem")
+	var prev_site := Game.current_site
+	var had12: bool = Game.explored.has("apollo12")
+	Game.current_site = "apollo12"
+	Game.mark_explored("alsep")
+	_check(Game.is_explored("apollo12", "alsep") and not Game.is_explored("apollo15", "alsep"),
+		"Exploração por local: ALSEP explorado na Apollo 12 não conta na Apollo 15")
+	if not had12:
+		Game.explored.erase("apollo12")
+		Game._save_state()
+	Game.current_site = prev_site
 
 	# 2. hub
 	get_tree().change_scene_to_file("res://scenes/hub/hub.tscn")
@@ -45,6 +55,18 @@ func _run_all() -> void:
 	_check(_has_player(), "Hub: jogador presente")
 	var hub_interact := _count_interactables()
 	_check(hub_interact >= 3, "Hub: 3 pontos interativos (mapa, lua, marte) — encontrados %d" % hub_interact)
+	var hub_cs := get_tree().current_scene
+	var hub_ui := _player().get_node_or_null("UI")
+	if hub_ui != null and hub_cs != null and hub_cs.has_method("is_mission_table_open"):
+		hub_ui._on_interact("action:open_table")
+		await get_tree().process_frame
+		var table_open: bool = hub_cs.is_mission_table_open()
+		_check(table_open, "Hub: mesa de missões abre com (E) e mostra mapas/objetivos")
+		hub_cs.close_mission_table()
+		await get_tree().process_frame
+		_check(not hub_cs.is_mission_table_open(), "Hub: mesa de missões fecha com (E)/ESC")
+	else:
+		_check(false, "Hub: mesa de missões ausente")
 
 	# 3. cada site
 	for site in MissionDB.all_sites():
@@ -58,6 +80,85 @@ func _run_all() -> void:
 		var terr := _count_meshes() > 0
 		_check(terr, "Site %s: geometria de terreno presente" % sid)
 		_check(_player_grounded(), "Site %s: jogador apoiado no terreno (não caiu)" % sid)
+		var eqs: Array = site.get("equipment", [])
+		var spaced := true
+		for i in eqs.size():
+			for j in range(i + 1, eqs.size()):
+				var a: Array = eqs[i]["pos"]
+				var b: Array = eqs[j]["pos"]
+				if Vector2(a[0], a[2]).distance_to(Vector2(b[0], b[2])) < 15.0:
+					spaced = false
+		var sp: Array = site.get("spawn", [0, 0, 0])
+		var first: Array = eqs[0]["pos"]
+		var spawn_near: bool = Vector2(sp[0], sp[2]).distance_to(Vector2(first[0], first[2])) <= 12.0
+		_check(spaced and spawn_near, "Site %s: equipamentos espalhados (>=15 m) e jogador ao lado da nave" % sid)
+		var cs := get_tree().current_scene
+		var map_ok: bool = cs != null and cs.has_method("get_map_data")
+		var n_items := 0
+		if map_ok:
+			var md: Dictionary = cs.get_map_data()
+			n_items = md.get("items", []).size()
+			map_ok = n_items == eqs.size() and int(md.get("play_limit", 0)) >= 100
+		_check(map_ok, "Site %s: mapa local com %d itens e limite" % [sid, n_items])
+		var walls := 0
+		if cs != null:
+			# paredes do limite: StaticBody3D filho direto da cena (os equipamentos ficam sob os modelos)
+			for ch in cs.get_children():
+				if ch is StaticBody3D:
+					walls += 1
+		_check(walls >= 4, "Site %s: paredes de limite presentes (%d)" % [sid, walls])
+		var direct_hills := 0
+		if cs != null:
+			for ch in cs.get_children():
+				if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is SphereMesh and ((ch as MeshInstance3D).mesh as SphereMesh).radius < 5.0:
+					direct_hills += 1
+		_check(direct_hills == 0, "Site %s: borda sem bolas/colinas (só parede invisível)" % sid)
+		var obj_areas := 0
+		var areas_centered := true
+		if cs != null:
+			for a in cs.find_children("*", "Area3D", true, false):
+				if a.is_in_group("interactable") and str(a.get_meta("mission", "")) != "action:rover":
+					obj_areas += 1
+					if (a as Node3D).position.length() > 9.0:
+						areas_centered = false
+		_check(obj_areas == eqs.size() and areas_centered,
+			"Site %s: todos os %d objetos têm área (E) centrada no modelo" % [sid, eqs.size()])
+		var ray_ok := true
+		if cs != null:
+			var sst: PhysicsDirectSpaceState3D = cs.get_world_3d().direct_space_state
+			for a in cs.find_children("*", "Area3D", true, false):
+				if a.is_in_group("interactable") and str(a.get_meta("mission", "")) != "action:rover":
+					var ac := (a as Node3D).global_position
+					var reached := false
+					for dir in [Vector3(8.0, 0.0, 0.0), Vector3(-8.0, 0.0, 0.0), Vector3(0.0, 0.0, 8.0), Vector3(0.0, 0.0, -8.0)]:
+						var rq := PhysicsRayQueryParameters3D.create(ac + dir, ac, 4)
+						rq.collide_with_areas = true
+						rq.collide_with_bodies = false
+						var rh: Dictionary = sst.intersect_ray(rq)
+						if not rh.is_empty() and rh.get("collider") == a:
+							reached = true
+							break
+					if not reached:
+						ray_ok = false
+		_check(ray_ok, "Site %s: feixe de interação (camada 4) alcança todas as áreas" % sid)
+		var rover := get_tree().get_first_node_in_group("space_rover")
+		_check(rover != null and rover is CharacterBody3D, "Site %s: carro espacial estacionado perto do início" % sid)
+		if sid == "apollo11":
+			var ui_node := _player().get_node_or_null("UI")
+			var had_flag: bool = Game.is_explored("apollo11", "apollo11_flag")
+			if ui_node != null:
+				ui_node._on_interact("apollo11_flag")
+				await get_tree().process_frame
+				var dossier_ok: bool = ui_node._open_panel == "dossier"
+				ui_node.close_all()
+				var marked: bool = Game.is_explored("apollo11", "apollo11_flag")
+				_check(dossier_ok and marked, "Apollo 11: interagir abre ficha de registro e marca objeto como explorado")
+				if not had_flag:
+					if Game.explored.has("apollo11"):
+						Game.explored["apollo11"].erase("apollo11_flag")
+					Game._save_state()
+			else:
+				_check(false, "Apollo 11: HUD ausente para abrir ficha")
 
 	# 4. física: Lua
 	get_tree().change_scene_to_file("res://scenes/moon/apollo11.tscn")
@@ -72,6 +173,55 @@ func _run_all() -> void:
 	var mars_test := await _movement_test("pathfinder", 3.71)
 	_check(mars_test[0], "Física Marte: deslocou-se ao andar (Δ=%.2f m)" % mars_test[1])
 	_check(mars_test[2] and mars_test[3] < moon_test[3], "Física Marte: pulo menor que na Lua (h=%.2f m)" % mars_test[3])
+
+	# 6. limite do mapa: jogador não atravessa a borda
+	get_tree().change_scene_to_file("res://scenes/moon/apollo11.tscn")
+	await _settle(50)
+	var pl := _player()
+	if pl != null:
+		var gq := PhysicsRayQueryParameters3D.create(Vector3(0.0, 120.0, 138.0), Vector3(0.0, -20.0, 138.0), 1)
+		var space_state: PhysicsDirectSpaceState3D = get_tree().current_scene.get_world_3d().direct_space_state
+		var gh: Dictionary = space_state.intersect_ray(gq)
+		var gy: float = float(gh["position"].y) if not gh.is_empty() else 0.0
+		pl.global_position = Vector3(0.0, gy + 1.0, 138.0)
+		pl.rotation.y = PI
+		await _settle(5)
+		Input.action_press("move_forward")
+		for i in 420:
+			await get_tree().physics_frame
+		Input.action_release("move_forward")
+		await _settle(5)
+		_check(pl.global_position.z < 146.4 and pl.global_position.z > 140.0 and pl.global_position.y > 10.0,
+			"Limite do mapa: jogador para um pouco antes da borda (z=%.1f, y=%.1f)" % [pl.global_position.z, pl.global_position.y])
+	else:
+		_check(false, "Limite do mapa: jogador ausente")
+
+	# 7. carro espacial: entrar, acelerar mais que andando, sair
+	get_tree().change_scene_to_file("res://scenes/moon/apollo12_surveyor3.tscn")
+	await _settle(50)
+	var rv := get_tree().get_first_node_in_group("space_rover")
+	var pl2 := _player()
+	if rv != null and pl2 != null:
+		rv.global_position = Vector3(-20.0, rv.global_position.y, 0.0)
+		rv.rotation.y = deg_to_rad(-90.0)
+		await _settle(5)
+		rv.enter(pl2)
+		await _settle(4)
+		_check(pl2.driving and pl2.collision_layer == 0, "Carro espacial: (E) coloca o jogador na direção")
+		var rstart: Vector3 = pl2.global_position
+		Input.action_press("move_forward")
+		await _settle(120)
+		Input.action_release("move_forward")
+		await _settle(5)
+		var rdist: float = Vector2(pl2.global_position.x - rstart.x, pl2.global_position.z - rstart.z).length()
+		_check(rdist > 7.5 and pl2.driving, "Carro espacial: mais rápido que andando (%.1f m em 2 s)" % rdist)
+		rv.exit_vehicle()
+		await _settle(25)
+		var off_rover: float = Vector2(pl2.global_position.x - rv.global_position.x, pl2.global_position.z - rv.global_position.z).length()
+		_check(not pl2.driving and pl2.collision_mask == 1 and off_rover > 1.2 and pl2.global_position.y > -2.0,
+			"Carro espacial: (E) sai do carro em pé ao lado (%.1f m)" % off_rover)
+	else:
+		_check(false, "Carro espacial ausente na Apollo 12")
 
 	print("=== ECOS SMOKE TEST — %d PASSOU, %d FALHOU ===" % [_passes, _failures.size()])
 	for f in _failures:
@@ -115,8 +265,10 @@ func _count_meshes() -> int:
 
 func _player() -> CharacterBody3D:
 	var cs := get_tree().current_scene
-	var bodies := cs.find_children("*", "CharacterBody3D", true, false)
-	return bodies[0] if bodies.size() > 0 else null
+	for b in cs.find_children("*", "CharacterBody3D", true, false):
+		if not b.is_in_group("space_rover"):
+			return b
+	return null
 
 
 func _player_grounded() -> bool:

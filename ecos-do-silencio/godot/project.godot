@@ -3,6 +3,7 @@ config_version=5
 [application]
 
 config/name="Ecos do Silêncio — Exploradores Esquecidos"
+config/icon="res://assets/ui/app_icon.png"
 run/main_scene="res://scenes/main/main_menu.tscn"
 config/features=PackedStringArray("4.7")
 

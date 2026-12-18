@@ -20,6 +20,9 @@ const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
 
 const FOOTPRINT_MAX := 220
 
+var driving := false
+var _entry_t := -1.0
+var _entry_done := false
 var _pitch := 0.0
 var _target_interact: Node3D = null
 var _prompt := ""
@@ -79,10 +82,48 @@ func _ready() -> void:
 	gt.gradient = gr
 	_fp_mat.albedo_color = Color(1, 1, 1)
 	_fp_mat.albedo_texture = gt
+	_start_entry_stand()
+
+
+func _start_entry_stand() -> void:
+	# Foguete de chegada: o explorador ajoelhado se levanta ao pisar na Lua/Marte.
+	if gravity > 5.0 or Game.current_world == "hub":
+		return
+	if OS.get_environment("ECOS_TEST") == "1":
+		return
+	_entry_t = 0.0
+	camera.position = Vector3(0.0, _base_cam_y - 0.74, 0.0)
+	head.rotation = Vector3(-0.62, 0.0, 0.0)
+	# primeira pegada + poeira ao firmar o pé
+	_do_step(false)
+
+
+func _update_entry_stand(delta: float) -> void:
+	if _entry_t < 0.0:
+		return
+	_entry_t += delta
+	var dur := 1.55
+	var k := clampf(_entry_t / dur, 0.0, 1.0)
+	# sobe rápido, assenta devagar, com leve balanço lateral
+	var e := 1.0 - pow(1.0 - k, 3.0)
+	var settle := sin(k * PI * 2.0) * (1.0 - k) * 0.045
+	var sway := sin(k * PI * 1.5) * (1.0 - k) * 0.075
+	camera.position = Vector3(sway, _base_cam_y - 0.74 * (1.0 - e) - settle, 0.0)
+	head.rotation.x = _pitch - (1.0 - e) * 0.62 - (1.0 - k) * 0.0
+	head.rotation.z = -sway * 1.6
+	if k >= 1.0:
+		_entry_t = -1.0
+		_entry_done = true
+		camera.position = Vector3(0.0, _base_cam_y, 0.0)
+		head.rotation = Vector3(_pitch, head.rotation.y, 0.0)
 
 
 func set_gravity(g: float) -> void:
 	gravity = g
+	if g > 5.0 and _entry_t >= 0.0:
+		_entry_t = -1.0
+		camera.position = Vector3(0.0, _base_cam_y, 0.0)
+		head.rotation = Vector3(_pitch, head.rotation.y, 0.0)
 	# salto proporcional à gravidade local (mesma altura de pulo percebida)
 	jump_velocity = sqrt(2.0 * g * 0.9) + 0.35
 
@@ -90,10 +131,16 @@ func set_gravity(g: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
 		var sens: float = Game.settings.mouse_sens
-		rotate_y(-event.relative.x * sens)
+		if driving:
+			# dentro do carro: olhar ao redor sem girar o veículo
+			head.rotation.y = clampf(head.rotation.y - event.relative.x * sens, -1.25, 1.25)
+		else:
+			rotate_y(-event.relative.x * sens)
 		_pitch = clampf(_pitch - event.relative.y * sens, -1.45, 1.45)
 		head.rotation.x = _pitch
 	elif event.is_action_pressed("interact"):
+		if driving:
+			return
 		if _target_interact != null:
 			interact_requested.emit(_target_interact.get_meta("mission", ""))
 			set_prompt("", null)
@@ -105,7 +152,35 @@ func _unhandled_input(event: InputEvent) -> void:
 		opened_panel.emit("pause")
 
 
+func set_driving(v: bool) -> void:
+	driving = v
+	velocity = Vector3.ZERO
+	_target_interact = null
+	if _entry_t >= 0.0:
+		_entry_t = -1.0
+		camera.position = Vector3(0.0, _base_cam_y, 0.0)
+		head.rotation = Vector3(_pitch, head.rotation.y, 0.0)
+	if v:
+		collision_layer = 0
+		collision_mask = 0
+		_pitch = -0.24
+		head.rotation = Vector3(_pitch, 0.0, 0.0)
+		if _step_player != null:
+			_step_player.stop()
+		if _dust != null:
+			_dust.emitting = false
+	else:
+		collision_layer = 2
+		collision_mask = 1
+		_pitch = 0.0
+		head.rotation = Vector3.ZERO
+
+
 func _physics_process(delta: float) -> void:
+	if driving:
+		velocity = Vector3.ZERO
+		return
+	_update_entry_stand(delta)
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	else:
@@ -204,6 +279,8 @@ func _ground_point() -> Variant:
 
 
 func _update_head_bob(delta: float) -> void:
+	if _entry_t >= 0.0:
+		return
 	var hspeed := Vector2(velocity.x, velocity.z).length()
 	if Game.settings.camera_fx and is_on_floor() and hspeed > 0.3:
 		_bob_time += delta * hspeed * 2.4

@@ -2,6 +2,7 @@ extends Node
 ## Autoload "Game" — estado global, configurações, diário e transições de cena.
 
 const SAVE_PATH := "user://ecos_save.json"
+const AudioBank := preload("res://scripts/world/audio_bank.gd")
 
 var settings := {
 	"mouse_sens": 0.0022,
@@ -10,10 +11,11 @@ var settings := {
 	"camera_fx": true,
 }
 var journal := {}       # mission_id -> true (descoberto)
+var explored := {}      # site_id -> { mission_id: true } (objeto explorado naquele local)
 var visited := {}       # site_id -> true (visitado)
 var current_world := "hub"
 var current_site := ""
-var audio: EcosAudioBank
+var audio: AudioBank
 
 var _fade: ColorRect
 var _fade_title: Label
@@ -22,7 +24,7 @@ var _ui_player: AudioStreamPlayer
 
 
 func _ready() -> void:
-	audio = EcosAudioBank.new()
+	audio = AudioBank.new()
 	_load_state()
 	_build_overlay()
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -37,6 +39,12 @@ func _ready() -> void:
 func _boot_to_scene(path: String, shot_path: String = "") -> void:
 	await get_tree().process_frame
 	get_tree().change_scene_to_file(path)
+	if path.contains("/moon/"):
+		current_world = "moon"
+		current_site = path.get_file().get_basename()
+	elif path.contains("/mars/"):
+		current_world = "mars"
+		current_site = path.get_file().get_basename()
 	if OS.get_environment("ECOS_CAM") != "":
 		await get_tree().create_timer(1.0).timeout
 		var parts := OS.get_environment("ECOS_CAM").split(";")
@@ -45,8 +53,30 @@ func _boot_to_scene(path: String, shot_path: String = "") -> void:
 		var cam := get_viewport().get_camera_3d()
 		cam.global_position = Vector3(float(p[0]), float(p[1]), float(p[2]))
 		cam.global_rotation_degrees = Vector3(float(r[0]), float(r[1]), float(r[2]))
+	if OS.get_environment("ECOS_MAP") == "1":
+		await get_tree().create_timer(1.0).timeout
+		var cs := get_tree().current_scene
+		if cs != null:
+			for ui in cs.find_children("*", "CanvasLayer", true, false):
+				if ui.has_method("open_panel"):
+					ui.open_panel("map")
+					break
+	if OS.get_environment("ECOS_ROVER") == "1":
+		await get_tree().create_timer(1.0).timeout
+		var rv := get_tree().get_first_node_in_group("space_rover")
+		if rv != null and rv.has_method("enter"):
+			var pl: Node = null
+			for ui in get_tree().current_scene.find_children("*", "CanvasLayer", true, false):
+				if ui.has_method("_open_dossier"):
+					pl = ui.get_parent()
+					break
+			if pl != null:
+				rv.enter(pl)
 	if shot_path != "":
-		await get_tree().create_timer(3.5).timeout
+		var delay := 3.5
+		if OS.get_environment("ECOS_SHOT_DELAY") != "":
+			delay = float(OS.get_environment("ECOS_SHOT_DELAY"))
+		await get_tree().create_timer(delay).timeout
 		var vp := get_viewport()
 		var img := vp.get_texture().get_image()
 		img.save_png(shot_path)
@@ -79,9 +109,26 @@ func discover(mission_id: String) -> void:
 		_save_state()
 
 
+func mark_explored(mission_id: String) -> void:
+	if current_site == "" or mission_id == "":
+		return
+	if not explored.has(current_site) or typeof(explored[current_site]) != TYPE_DICTIONARY:
+		explored[current_site] = {}
+	if not explored[current_site].has(mission_id):
+		explored[current_site][mission_id] = true
+		_save_state()
+
+
+func is_explored(site_id: String, mission_id: String) -> bool:
+	return explored.has(site_id) and typeof(explored[site_id]) == TYPE_DICTIONARY and explored[site_id].has(mission_id)
+
+
 func visit_site(site_id: String) -> void:
 	visited[site_id] = true
 	current_site = site_id
+	var s: Dictionary = MissionDB.site(site_id)
+	if not s.is_empty():
+		current_world = str(s.get("world", current_world))
 	_save_state()
 
 
@@ -93,7 +140,7 @@ func apply_settings() -> void:
 func _save_state() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"settings": settings, "journal": journal, "visited": visited}))
+		f.store_string(JSON.stringify({"settings": settings, "journal": journal, "visited": visited, "explored": explored}))
 
 
 func _load_state() -> void:
@@ -109,6 +156,8 @@ func _load_state() -> void:
 			journal = data["journal"]
 		if data.has("visited"):
 			visited = data["visited"]
+		if data.has("explored") and typeof(data["explored"]) == TYPE_DICTIONARY:
+			explored = data["explored"]
 	apply_settings()
 
 
@@ -167,6 +216,7 @@ func goto_site(site_id: String) -> void:
 		push_error("Site desconhecido: " + site_id)
 		return
 	current_world = site.get("world", "")
+	current_site = site_id
 	goto_scene(
 		site.get("scene", ""),
 		"EXPEDIÇÃO %s" % ("LUNAR" if site.world == "moon" else "MARCIANA"),

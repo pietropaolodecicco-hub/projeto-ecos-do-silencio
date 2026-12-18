@@ -1,0 +1,10 @@
+.godot/
+*.import
+__pycache__/
+*.pyc
+*.log
+*.tmp
+user://
+*.swp
+*.swo
+.DS_Store
